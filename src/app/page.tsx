@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
@@ -155,15 +155,15 @@ const portfolioItems: PortfolioItem[] = [
       "Android virtual makeover and smart chat assistant app with creator profile card, style preview and clean mobile screen flow.",
     simpleSample:
       "Work Sample: Profile Header + Style Selector + Live Preview Screen.",
-    previewLabel: "SmartLookAI • Screen 1 & 2",
+    previewLabel: "SmartLookAI - Screen 1 & 2",
     previewSub: "Virtual Makeover & Chat UI",
     previewScreens: [
       {
-        screenTitle: "Screen 01 • Profile & Style Hub",
+        screenTitle: "Screen 01 - Profile & Style Hub",
         screenNote: "Creator profile frame, quick presets & active status.",
       },
       {
-        screenTitle: "Screen 02 • Makeover Preview",
+        screenTitle: "Screen 02 - Makeover Preview",
         screenNote: "Clean comparison card & instant action button.",
       },
     ],
@@ -184,15 +184,15 @@ const portfolioItems: PortfolioItem[] = [
       "Practical Android utility app for tracking daily entries, records and summaries with operator profile card and list view.",
     simpleSample:
       "Work Sample: Operator Card + Entry Form + Summary List Screen.",
-    previewLabel: "HisabNote • Screen 1 & 2",
+    previewLabel: "HisabNote - Screen 1 & 2",
     previewSub: "Daily Records & Summary UI",
     previewScreens: [
       {
-        screenTitle: "Screen 01 • Summary Dashboard",
+        screenTitle: "Screen 01 - Summary Dashboard",
         screenNote: "Quick totals, recent entries & operator profile badge.",
       },
       {
-        screenTitle: "Screen 02 • Entry & Filter List",
+        screenTitle: "Screen 02 - Entry & Filter List",
         screenNote: "Simple input fields & organized record list.",
       },
     ],
@@ -213,15 +213,15 @@ const portfolioItems: PortfolioItem[] = [
       "Mobile service & support interface featuring creator profile preview, service categories and status cards.",
     simpleSample:
       "Work Sample: Profile Banner + Service Cards + Status Screen.",
-    previewLabel: "Service App • Screen 1 & 2",
+    previewLabel: "Service App - Screen 1 & 2",
     previewSub: "Service Hub & Status UI",
     previewScreens: [
       {
-        screenTitle: "Screen 01 • Creator & Services",
+        screenTitle: "Screen 01 - Creator & Services",
         screenNote: "Profile card with quick service category buttons.",
       },
       {
-        screenTitle: "Screen 02 • Ticket & Status",
+        screenTitle: "Screen 02 - Ticket & Status",
         screenNote: "Clear status updates & direct action flow.",
       },
     ],
@@ -261,6 +261,8 @@ const portfolioItems: PortfolioItem[] = [
       "Multi-section interactive portfolio with category filtering, service inspector and modal detail views.",
     simpleSample:
       "Work Sample: Filter Tabs + Interactive Cards + Detail Modal.",
+    previewLabel: "Portfolio Web System",
+    previewSub: "Interactive UI & Filters",
     highlights: [
       "Smooth scroll progress and hover transitions",
       "Interactive category & service selection states",
@@ -586,7 +588,7 @@ export default function HomePage() {
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-600" />
                 </span>
                 <span className="truncate">
-                  Available for Projects • Ideas. Creativity. Technology.
+                  Available for Projects - Ideas. Creativity. Technology.
                 </span>
               </div>
 
@@ -630,7 +632,7 @@ export default function HomePage() {
                   <span className="relative z-10 inline-flex items-center gap-1.5">
                     <span>Explore My Work</span>
                     <span className="transition-transform duration-300 group-hover:translate-x-1">
-                      →
+                      -&gt;
                     </span>
                   </span>
                   <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition duration-700 group-hover:translate-x-full" />
@@ -671,7 +673,7 @@ export default function HomePage() {
                 <div className="group relative w-full overflow-hidden rounded-xl">
                   <img
                     src="/Profile.png"
-                    alt="Rakib — Ideas. Creativity. Technology."
+                    alt="Rakib - Ideas. Creativity. Technology."
                     className="block h-auto w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
                   />
                   <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition duration-1000 group-hover:translate-x-full" />
@@ -679,7 +681,7 @@ export default function HomePage() {
 
                 <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
                   <span className="rakib-multicolor-text truncate font-extrabold">
-                    RAKIB • Open for Collaborations
+                    RAKIB - Open for Collaborations
                   </span>
                   <span className="inline-flex shrink-0 items-center gap-1.5 font-medium text-emerald-700">
                     <span className="animate-soft-dot h-2 w-2 rounded-full bg-emerald-500" />
@@ -812,7 +814,7 @@ export default function HomePage() {
                       className={`inline-flex items-center gap-1 font-semibold transition duration-300 group-hover:translate-x-1 ${theme.accentText}`}
                     >
                       <span>View Details</span>
-                      <span>→</span>
+                      <span>-&gt;</span>
                     </span>
                   </div>
                 </article>
@@ -866,7 +868,7 @@ export default function HomePage() {
                         <span>0{index + 1}</span>
                       </span>
                       <span className="text-xs font-medium text-slate-400 group-hover:text-blue-700">
-                        {isSelected ? "Viewing" : "Click →"}
+                        {isSelected ? "Viewing" : "Click ->"}
                       </span>
                     </div>
                     <h3 className="mt-3 text-base font-bold text-slate-900 transition group-hover:text-blue-700">
@@ -914,7 +916,7 @@ export default function HomePage() {
                   href="/hire-me"
                   className="inline-flex w-full items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800 sm:w-auto"
                 >
-                  Order This Service →
+                  Order This Service -&gt;
                 </a>
               </div>
 
@@ -1038,7 +1040,7 @@ export default function HomePage() {
                   About Me &amp; Experience
                 </p>
                 <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-                  Rakibul Hasan — Ideas. Creativity. Technology.
+                  Rakibul Hasan - Ideas. Creativity. Technology.
                 </h2>
                 <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
                   I am Rakibul Hasan, building modern web pages, Android apps,
@@ -1127,7 +1129,7 @@ export default function HomePage() {
                   href="/hire-me"
                   className="mt-6 w-full rounded-lg bg-blue-700 px-5 py-3 text-center text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-blue-800"
                 >
-                  Work With Me →
+                  Work With Me -&gt;
                 </a>
               </div>
             </div>
@@ -1227,7 +1229,7 @@ export default function HomePage() {
                     <span>{activePortfolio.category}</span>
                   </span>
                   <span className="font-medium text-slate-500">
-                    {activePortfolio.type} • {activePortfolio.status}
+                    {activePortfolio.type} - {activePortfolio.status}
                   </span>
                 </div>
                 <h3 className="mt-2 text-xl font-bold text-slate-900">
@@ -1240,7 +1242,7 @@ export default function HomePage() {
                 onClick={() => setActivePortfolio(null)}
                 className="shrink-0 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100"
               >
-                Close ✕
+                Close X
               </button>
             </div>
 
@@ -1336,7 +1338,7 @@ export default function HomePage() {
                 href="/hire-me"
                 className="rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800"
               >
-                Start Similar Project →
+                Start Similar Project -&gt;
               </a>
             </div>
           </div>
@@ -1348,7 +1350,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center text-sm text-slate-600 sm:flex-row sm:text-left">
           <div>
             <span className="rakib-multicolor-text font-extrabold">RAKIB</span>{" "}
-            — Ideas. Creativity. Technology.
+            - Ideas. Creativity. Technology.
           </div>
 
           <p className="text-xs text-slate-500">
