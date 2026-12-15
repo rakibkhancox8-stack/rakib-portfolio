@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #f8fafc;
+  --text-navy: #0f172a;
+  --text-muted: #475569;
+  --brand-blue: #1d4ed8;
+  --brand-blue-hover: #1e40af;
+  --border-light: #e2e8f0;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-navy);
+  font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+}
