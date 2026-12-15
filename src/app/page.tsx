@@ -59,22 +59,55 @@ const skillGroups = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen scroll-smooth bg-white text-slate-900">
+      <style>{`
+        @keyframes floatSlow {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-8px);
+          }
+        }
+        @keyframes fadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(14px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-float-slow {
+          animation: floatSlow 4.5s ease-in-out infinite;
+        }
+        .animate-fade-up {
+          animation: fadeUp 0.7s ease-out both;
+        }
+      `}</style>
+
       {/* Header / Navigation */}
       <Navbar />
 
       <main>
         {/* Hero Section */}
-        <section className="border-b border-slate-200 bg-slate-50/70">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 md:py-20">
-            <div className="space-y-6 md:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-800">
-                <span className="h-2 w-2 rounded-full bg-blue-600" />
+        <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 via-white to-slate-50/70">
+          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-100/70 blur-3xl" />
+          <div className="pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-indigo-100/50 blur-3xl" />
+
+          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 md:py-20">
+            <div className="animate-fade-up space-y-6 md:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-800 shadow-2xs">
+                <span className="h-2 w-2 animate-ping rounded-full bg-blue-600" />
                 <span>Available for Projects • Ideas. Creativity. Technology.</span>
               </div>
 
               <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-                Hello, I&apos;m Rakib.
+                Hello, I&apos;m{" "}
+                <span className="bg-gradient-to-r from-blue-700 to-indigo-600 bg-clip-text text-transparent">
+                  Rakib.
+                </span>
               </h1>
 
               <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -85,14 +118,14 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#portfolio"
-                  className="rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+                  className="rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-md"
                 >
                   Explore My Work
                 </a>
 
                 <a
-                  href="#hire-me"
-                  className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-400 hover:bg-slate-100"
+                  href="/hire-me"
+                  className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/40"
                 >
                   Hire Me
                 </a>
@@ -100,19 +133,29 @@ export default function HomePage() {
             </div>
 
             <div className="md:col-span-5">
-              <div className="mx-auto max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <div className="flex aspect-square w-full items-center justify-center rounded-xl bg-slate-100 text-center">
-                  <div className="space-y-2 px-4">
-                    <p className="text-3xl font-bold text-slate-900">RAKIB</p>
-                    <p className="text-xs font-medium tracking-wider text-slate-500 uppercase">
-                      Profile Photo Placeholder
+              <div className="animate-float-slow mx-auto max-w-sm rounded-2xl border border-slate-200/90 bg-white p-4 shadow-lg ring-1 ring-slate-900/5">
+                <div className="group relative aspect-square w-full overflow-hidden rounded-xl bg-slate-100">
+                  <img
+                    src="/profile.jpg"
+                    alt="Rakib — Ideas. Creativity. Technology."
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent p-4 text-white">
+                    <p className="text-sm font-bold tracking-wide">RAKIB</p>
+                    <p className="text-[11px] text-slate-200">
+                      Web • Android • Brand &amp; AI Creative
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-600">
-                  <span className="font-semibold text-slate-900">RAKIB</span>
-                  <span>Digital Portfolio</span>
+                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-600">
+                  <span className="font-semibold text-slate-900">
+                    Open for Collaborations
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                    Active
+                  </span>
                 </div>
               </div>
             </div>
@@ -143,7 +186,7 @@ export default function HomePage() {
             {featuredProjects.map((project) => (
               <article
                 key={project.title}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-300"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-md"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2 text-xs">
@@ -155,7 +198,7 @@ export default function HomePage() {
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-slate-900">
+                  <h3 className="text-lg font-bold text-slate-900 transition group-hover:text-blue-700">
                     {project.title}
                   </h3>
 
@@ -167,8 +210,8 @@ export default function HomePage() {
                 <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
                   <span>{project.type}</span>
                   <a
-                    href="#hire-me"
-                    className="font-semibold text-blue-700 hover:underline"
+                    href="/hire-me"
+                    className="font-semibold text-blue-700 transition group-hover:translate-x-0.5 hover:underline"
                   >
                     Request Details →
                   </a>
@@ -201,7 +244,7 @@ export default function HomePage() {
               {servicesList.map((service, index) => (
                 <div
                   key={service}
-                  className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
                 >
                   <p className="text-xs font-semibold text-blue-700">
                     0{index + 1}
@@ -237,7 +280,7 @@ export default function HomePage() {
             {skillGroups.map((group) => (
               <div
                 key={group.category}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-blue-200"
               >
                 <h3 className="text-base font-bold text-slate-900">
                   {group.category}
@@ -278,8 +321,8 @@ export default function HomePage() {
 
             <div className="flex flex-col gap-3 md:col-span-4 md:items-end">
               <a
-                href="#hire-me"
-                className="w-full rounded-lg bg-blue-700 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-800 md:w-auto"
+                href="/hire-me"
+                className="w-full rounded-lg bg-blue-700 px-5 py-3 text-center text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-blue-800 md:w-auto"
               >
                 Work With Me
               </a>
@@ -316,7 +359,7 @@ export default function HomePage() {
         <section id="contact" className="px-4 py-16 sm:px-6">
           <div
             id="hire-me"
-            className="mx-auto max-w-6xl rounded-2xl bg-slate-900 px-6 py-12 text-white sm:px-12"
+            className="mx-auto max-w-6xl rounded-2xl bg-slate-900 px-6 py-12 text-white shadow-lg sm:px-12"
           >
             <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
               <div className="max-w-xl space-y-3">
@@ -335,14 +378,14 @@ export default function HomePage() {
 
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="mailto:contact@rakib.example"
-                  className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+                  href="/hire-me"
+                  className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-blue-500"
                 >
                   Send Project Inquiry
                 </a>
                 <a
                   href="#portfolio"
-                  className="rounded-lg border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-slate-800"
+                  className="rounded-lg border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition duration-200 hover:bg-slate-800"
                 >
                   Review Work
                 </a>
