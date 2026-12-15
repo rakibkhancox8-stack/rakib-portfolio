@@ -314,20 +314,20 @@ export default function HomePage() {
       : portfolioItems.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="min-h-screen scroll-smooth bg-white text-slate-900 selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen w-full overflow-x-clip scroll-smooth bg-white text-slate-900 selection:bg-blue-600 selection:text-white">
       <style>{`
         @keyframes floatSlow {
           0%, 100% {
             transform: translateY(0px);
           }
           50% {
-            transform: translateY(-9px);
+            transform: translateY(-8px);
           }
         }
         @keyframes fadeUp {
           from {
             opacity: 0;
-            transform: translateY(18px);
+            transform: translateY(16px);
           }
           to {
             opacity: 1;
@@ -355,29 +355,29 @@ export default function HomePage() {
             background-position: 0% 50%;
           }
         }
-        @keyframes flagFlyContinuous {
+        @keyframes shaheedMinarFlagFlutter {
           0% {
-            transform: perspective(420px) rotateY(-12deg) rotateZ(-1.8deg) skewY(-2.5deg);
+            transform: perspective(500px) rotateY(-14deg) rotateZ(-2deg) skewY(-3deg);
           }
           25% {
-            transform: perspective(420px) rotateY(9deg) rotateZ(1.5deg) skewY(2.5deg);
+            transform: perspective(500px) rotateY(10deg) rotateZ(1.6deg) skewY(2.8deg);
           }
           50% {
-            transform: perspective(420px) rotateY(-9deg) rotateZ(-1.2deg) skewY(-2deg);
+            transform: perspective(500px) rotateY(-10deg) rotateZ(-1.4deg) skewY(-2.4deg);
           }
           75% {
-            transform: perspective(420px) rotateY(11deg) rotateZ(1.8deg) skewY(2.5deg);
+            transform: perspective(500px) rotateY(12deg) rotateZ(1.8deg) skewY(3deg);
           }
           100% {
-            transform: perspective(420px) rotateY(-12deg) rotateZ(-1.8deg) skewY(-2.5deg);
+            transform: perspective(500px) rotateY(-14deg) rotateZ(-2deg) skewY(-3deg);
           }
         }
-        @keyframes flagWindSweep {
+        @keyframes flagFabricRipple {
           0% {
-            transform: translateX(-130%) skewX(-20deg);
+            transform: translateX(-125%) skewX(-18deg);
           }
           65%, 100% {
-            transform: translateX(230%) skewX(-20deg);
+            transform: translateX(225%) skewX(-18deg);
           }
         }
         @keyframes softBounceDot {
@@ -417,12 +417,12 @@ export default function HomePage() {
           color: transparent;
           animation: multiColorMask 3.8s ease-in-out infinite;
         }
-        .bd-full-flag-fly {
+        .bd-pole-flag {
           transform-origin: left center;
-          animation: flagFlyContinuous 2.9s ease-in-out infinite;
+          animation: shaheedMinarFlagFlutter 2.7s ease-in-out infinite;
         }
-        .bd-full-flag-wind {
-          animation: flagWindSweep 3s ease-in-out infinite;
+        .bd-pole-flag-shine {
+          animation: flagFabricRipple 2.9s ease-in-out infinite;
         }
         .animate-soft-dot {
           animation: softBounceDot 1.8s ease-in-out infinite;
@@ -440,68 +440,64 @@ export default function HomePage() {
       {/* Header / Navigation */}
       <Navbar />
 
-      <main>
+      <main className="w-full">
         {/* Hero Section */}
         <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 via-white to-slate-50/70">
-          <div className="animate-pulse-glow pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-blue-200/50 blur-3xl" />
-          <div className="animate-pulse-glow pointer-events-none absolute bottom-0 -left-24 h-80 w-80 rounded-full bg-indigo-200/45 blur-3xl" />
+          <div className="animate-pulse-glow pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-200/50 blur-3xl sm:h-80 sm:w-80" />
+          <div className="animate-pulse-glow pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-indigo-200/45 blur-3xl sm:h-80 sm:w-80" />
 
-          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-12 md:py-16">
-            <div className="animate-fade-up space-y-5 md:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/90 px-3.5 py-1.5 text-xs font-semibold text-blue-800 shadow-2xs transition duration-300 hover:border-blue-300 hover:bg-blue-100/70">
-                <span className="relative flex h-2.5 w-2.5">
+          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-10 sm:gap-10 sm:px-6 md:grid-cols-12 md:py-16">
+            <div className="animate-fade-up min-w-0 space-y-5 md:col-span-6">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-blue-200 bg-blue-50/90 px-3 py-1.5 text-[11px] font-semibold text-blue-800 shadow-2xs sm:px-3.5 sm:text-xs">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-600" />
                 </span>
-                <span>Available for Projects • Ideas. Creativity. Technology.</span>
+                <span className="truncate">
+                  Available for Projects • Ideas. Creativity. Technology.
+                </span>
               </div>
 
-              <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+              <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
                 Hello, I&apos;m{" "}
                 <span className="rakib-multicolor-text inline-block">
                   RAKIB.
                 </span>
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              {/* Flying Bangladesh Flag on Pole placed directly under RAKIB Hero title */}
+              <div className="flex items-end py-1">
+                <div className="flex items-end">
+                  {/* Flagpole */}
+                  <div className="flex flex-col items-center">
+                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400 ring-1 ring-amber-600/40" />
+                    <span className="h-28 w-1.5 rounded-b-sm bg-gradient-to-b from-slate-400 via-slate-600 to-slate-800 shadow-xs sm:h-32" />
+                    <span className="h-2 w-6 rounded-xs bg-slate-700" />
+                  </div>
+
+                  {/* Full Flying Flag of Bangladesh */}
+                  <div
+                    aria-label="Flying Flag of Bangladesh"
+                    className="bd-pole-flag relative mb-10 ml-0.5 h-20 w-32 overflow-hidden rounded-r-md border border-emerald-950/20 bg-[#006A4E] shadow-lg sm:mb-12 sm:h-24 sm:w-40"
+                  >
+                    {/* Red Disc */}
+                    <span className="absolute top-1/2 left-[44%] h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F42A41] shadow-[0_0_12px_rgba(244,42,65,0.4)] sm:h-12 sm:w-12" />
+                    {/* Shading & Wind Wave */}
+                    <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-white/15" />
+                    <span className="bd-pole-flag-shine pointer-events-none absolute inset-y-0 w-10 bg-white/30 blur-[1px]" />
+                  </div>
+                </div>
+              </div>
+
+              <p className="max-w-xl text-sm leading-relaxed text-slate-600 sm:text-lg">
                 I create digital experiences through creativity, design and
                 technology.
               </p>
 
-              {/* Flying Bangladesh Flag Banner filling the space under RAKIB */}
-              <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-3.5 shadow-sm ring-1 ring-slate-900/5">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-3.5">
-                    <div
-                      aria-label="Flying Flag of Bangladesh"
-                      className="bd-full-flag-fly relative h-12 w-20 shrink-0 overflow-hidden rounded-md border border-emerald-950/20 bg-[#006A4E] shadow-md"
-                    >
-                      <span className="absolute top-1/2 left-[44%] h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F42A41] shadow-[0_0_10px_rgba(244,42,65,0.45)]" />
-                      <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-white/15" />
-                      <span className="bd-full-flag-wind pointer-events-none absolute inset-y-0 w-7 bg-white/30 blur-[1px]" />
-                    </div>
-
-                    <div>
-                      <p className="rakib-multicolor-text text-sm font-extrabold tracking-wide">
-                        RAKIB • BANGLADESH
-                      </p>
-                      <p className="text-xs font-medium text-slate-600">
-                        Flying Flag Animation • Ideas. Creativity. Technology.
-                      </p>
-                    </div>
-                  </div>
-
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
-                    <span className="h-1.5 w-1.5 animate-ping rounded-full bg-emerald-500" />
-                    Live Motion
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-1 sm:gap-4">
                 <a
                   href="#portfolio"
-                  className="group relative overflow-hidden rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-lg hover:shadow-blue-700/20 active:translate-y-0"
+                  className="group relative overflow-hidden rounded-lg bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-lg hover:shadow-blue-700/20 active:translate-y-0 sm:px-5 sm:py-3 sm:text-sm"
                 >
                   <span className="relative z-10 inline-flex items-center gap-1.5">
                     <span>Explore My Work</span>
@@ -514,27 +510,27 @@ export default function HomePage() {
 
                 <a
                   href="/hire-me"
-                  className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-2xs transition duration-300 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-800 active:translate-y-0"
+                  className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-900 shadow-2xs transition duration-300 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-800 active:translate-y-0 sm:px-5 sm:py-3 sm:text-sm"
                 >
                   Hire Me
                 </a>
               </div>
 
-              <div className="grid max-w-md grid-cols-3 gap-3 pt-1 text-left">
+              <div className="grid grid-cols-1 gap-2.5 pt-1 text-left xs:grid-cols-3 sm:max-w-md sm:grid-cols-3 sm:gap-3">
                 <div className="group rounded-xl border border-slate-200/90 bg-white/90 px-3 py-2.5 shadow-2xs transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
-                  <p className="text-sm font-bold text-slate-900 transition group-hover:text-blue-700">
+                  <p className="text-xs font-bold text-slate-900 transition group-hover:text-blue-700 sm:text-sm">
                     Web &amp; App
                   </p>
                   <p className="text-[11px] text-slate-500">Modern Builds</p>
                 </div>
                 <div className="group rounded-xl border border-slate-200/90 bg-white/90 px-3 py-2.5 shadow-2xs transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
-                  <p className="text-sm font-bold text-slate-900 transition group-hover:text-blue-700">
+                  <p className="text-xs font-bold text-slate-900 transition group-hover:text-blue-700 sm:text-sm">
                     Brand &amp; UI
                   </p>
                   <p className="text-[11px] text-slate-500">Clean Visuals</p>
                 </div>
                 <div className="group rounded-xl border border-slate-200/90 bg-white/90 px-3 py-2.5 shadow-2xs transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
-                  <p className="text-sm font-bold text-slate-900 transition group-hover:text-blue-700">
+                  <p className="text-xs font-bold text-slate-900 transition group-hover:text-blue-700 sm:text-sm">
                     AI Creative
                   </p>
                   <p className="text-[11px] text-slate-500">Smart Workflow</p>
@@ -542,8 +538,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="animate-fade-up-delay md:col-span-6">
-              <div className="animate-float-slow mx-auto w-full max-w-lg rounded-2xl border border-slate-200/90 bg-white p-3 shadow-lg ring-1 ring-slate-900/5 transition duration-500 hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-900/10">
+            <div className="animate-fade-up-delay min-w-0 md:col-span-6">
+              <div className="animate-float-slow mx-auto w-full max-w-lg rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-lg ring-1 ring-slate-900/5 transition duration-500 hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-900/10 sm:p-3">
                 <div className="group relative w-full overflow-hidden rounded-xl">
                   <img
                     src="/Profile.png"
@@ -553,11 +549,11 @@ export default function HomePage() {
                   <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition duration-1000 group-hover:translate-x-full" />
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-600">
-                  <span className="rakib-multicolor-text font-extrabold">
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
+                  <span className="rakib-multicolor-text truncate font-extrabold">
                     RAKIB • Open for Collaborations
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 font-medium text-emerald-700">
                     <span className="animate-soft-dot h-2 w-2 rounded-full bg-emerald-500" />
                     Active
                   </span>
@@ -570,7 +566,7 @@ export default function HomePage() {
         {/* Portfolio Section with Category Filter & Clickable Details */}
         <section
           id="portfolio"
-          className="mx-auto max-w-6xl border-b border-slate-200 px-4 py-16 sm:px-6"
+          className="mx-auto max-w-6xl border-b border-slate-200 px-4 py-12 sm:px-6 sm:py-16"
         >
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -596,7 +592,7 @@ export default function HomePage() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold transition duration-200 ${
+                  className={`rounded-full px-3.5 py-2 text-xs font-semibold transition duration-200 sm:px-4 ${
                     active
                       ? "bg-blue-700 text-white shadow-sm"
                       : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
@@ -608,12 +604,12 @@ export default function HomePage() {
             })}
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {filteredPortfolio.map((project) => (
               <article
                 key={project.id}
                 onClick={() => setActivePortfolio(project)}
-                className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 ease-out hover:-translate-y-2 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-900/5"
+                className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 ease-out hover:-translate-y-2 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-900/5 sm:p-6"
               >
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-blue-600 to-indigo-500 transition-transform duration-300 group-hover:scale-x-100" />
 
@@ -655,10 +651,10 @@ export default function HomePage() {
         {/* Interactive Services Section */}
         <section
           id="services"
-          className="border-b border-slate-200 bg-slate-50/70 px-4 py-16 sm:px-6"
+          className="border-b border-slate-200 bg-slate-50/70 px-4 py-12 sm:px-6 sm:py-16"
         >
           <div className="mx-auto max-w-6xl">
-            <div className="mb-10 max-w-2xl">
+            <div className="mb-8 max-w-2xl sm:mb-10">
               <p className="text-xs font-semibold tracking-wider text-blue-700 uppercase">
                 Services
               </p>
@@ -679,7 +675,7 @@ export default function HomePage() {
                     key={service.id}
                     type="button"
                     onClick={() => setActiveService(service)}
-                    className={`group rounded-xl border p-5 text-left transition duration-300 ease-out hover:-translate-y-1 ${
+                    className={`group rounded-xl border p-4 text-left transition duration-300 ease-out hover:-translate-y-1 sm:p-5 ${
                       isSelected
                         ? "border-blue-600 bg-blue-50/70 shadow-md ring-1 ring-blue-600/20"
                         : "border-slate-200 bg-white shadow-sm hover:border-blue-300 hover:shadow-md"
@@ -705,7 +701,7 @@ export default function HomePage() {
             </div>
 
             {/* Active Service Detail Panel */}
-            <div className="mt-8 rounded-2xl border border-blue-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="mt-8 rounded-2xl border border-blue-200 bg-white p-5 shadow-sm sm:p-8">
               <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center">
                 <div>
                   <span className="text-xs font-semibold tracking-wider text-blue-700 uppercase">
@@ -720,7 +716,7 @@ export default function HomePage() {
                 </div>
                 <a
                   href="/hire-me"
-                  className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800"
+                  className="inline-flex w-full items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800 sm:w-auto"
                 >
                   Order This Service →
                 </a>
@@ -742,8 +738,8 @@ export default function HomePage() {
                   </p>
                   <ul className="mt-3 space-y-2 text-sm text-slate-600">
                     {activeService.deliverables.map((point) => (
-                      <li key={point} className="flex items-center gap-2.5">
-                        <span className="h-2 w-2 rounded-full bg-blue-600" />
+                      <li key={point} className="flex items-start gap-2.5">
+                        <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-blue-600" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -757,9 +753,9 @@ export default function HomePage() {
         {/* Skills Overview Section with Simple Work Examples */}
         <section
           id="skills"
-          className="mx-auto max-w-6xl border-b border-slate-200 px-4 py-16 sm:px-6"
+          className="mx-auto max-w-6xl border-b border-slate-200 px-4 py-12 sm:px-6 sm:py-16"
         >
-          <div className="mb-10 max-w-2xl">
+          <div className="mb-8 max-w-2xl sm:mb-10">
             <p className="text-xs font-semibold tracking-wider text-blue-700 uppercase">
               Skills
             </p>
@@ -771,11 +767,11 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {skillGroups.map((group) => (
               <div
                 key={group.category}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 ease-out hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-lg"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 ease-out hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-lg sm:p-6"
               >
                 <div>
                   <h3 className="text-base font-bold text-slate-900 transition group-hover:text-blue-700">
@@ -787,7 +783,7 @@ export default function HomePage() {
                         key={item}
                         className="flex items-center gap-2 transition duration-200 group-hover:translate-x-0.5"
                       >
-                        <span className="h-1.5 w-1.5 rounded-full bg-blue-700 transition duration-300 group-hover:scale-125" />
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700 transition duration-300 group-hover:scale-125" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -805,11 +801,11 @@ export default function HomePage() {
         {/* About & Experience Section */}
         <section
           id="about"
-          className="border-b border-slate-200 bg-slate-50/70 px-4 py-16 sm:px-6"
+          className="border-b border-slate-200 bg-slate-50/70 px-4 py-12 sm:px-6 sm:py-16"
         >
-          <div className="mx-auto max-w-6xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm md:p-10">
+          <div className="mx-auto max-w-6xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 md:p-10">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-7">
+              <div className="min-w-0 space-y-4 lg:col-span-7">
                 <p className="text-xs font-semibold tracking-wider text-blue-700 uppercase">
                   About Me &amp; Experience
                 </p>
@@ -852,7 +848,7 @@ export default function HomePage() {
               </div>
 
               {/* Contact & Info Card */}
-              <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/80 p-6 lg:col-span-5">
+              <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/80 p-5 sm:p-6 lg:col-span-5">
                 <div className="space-y-4">
                   <h3 className="text-base font-bold text-slate-900">
                     Personal &amp; Contact Information
@@ -882,7 +878,7 @@ export default function HomePage() {
                       <p className="text-xs font-medium text-slate-500">Email</p>
                       <a
                         href="mailto:rakibkhancox8@gmail.com"
-                        className="mt-0.5 block font-semibold text-blue-700 hover:underline"
+                        className="mt-0.5 block break-all font-semibold text-blue-700 hover:underline"
                       >
                         rakibkhancox8@gmail.com
                       </a>
@@ -913,7 +909,7 @@ export default function HomePage() {
         {/* Genuine Client Testimonials Section */}
         <section
           id="testimonials"
-          className="mx-auto max-w-6xl border-b border-slate-200 px-4 py-16 sm:px-6"
+          className="mx-auto max-w-6xl border-b border-slate-200 px-4 py-12 sm:px-6 sm:py-16"
         >
           <div className="mb-8 max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-blue-700 uppercase">
@@ -924,7 +920,7 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center transition duration-300 hover:border-blue-300 hover:bg-blue-50/20">
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center transition duration-300 hover:border-blue-300 hover:bg-blue-50/20 sm:p-8">
             <p className="text-sm font-medium text-slate-700">
               Verified client reviews published from the Admin Dashboard will
               appear here.
@@ -936,14 +932,14 @@ export default function HomePage() {
         </section>
 
         {/* Contact & Hire Me CTA Section */}
-        <section id="contact" className="px-4 py-16 sm:px-6">
+        <section id="contact" className="px-4 py-12 sm:px-6 sm:py-16">
           <div
             id="hire-me"
-            className="group relative mx-auto max-w-6xl overflow-hidden rounded-2xl bg-slate-900 px-6 py-12 text-white shadow-lg transition duration-300 hover:shadow-2xl sm:px-12"
+            className="group relative mx-auto max-w-6xl overflow-hidden rounded-2xl bg-slate-900 px-5 py-10 text-white shadow-lg transition duration-300 hover:shadow-2xl sm:px-12 sm:py-12"
           >
             <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-blue-600/20 blur-3xl transition duration-500 group-hover:scale-125 group-hover:bg-blue-500/30" />
 
-            <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
+            <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center md:gap-8">
               <div className="max-w-xl space-y-3">
                 <p className="text-xs font-semibold tracking-wider text-blue-300 uppercase">
                   Start a Project
@@ -986,7 +982,7 @@ export default function HomePage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-7"
+            className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-7"
           >
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
@@ -1006,7 +1002,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setActivePortfolio(null)}
-                className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                className="shrink-0 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100"
               >
                 Close ✕
               </button>
@@ -1027,8 +1023,8 @@ export default function HomePage() {
                 </p>
                 <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
                   {activePortfolio.highlights.map((point) => (
-                    <li key={point} className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+                    <li key={point} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -1047,7 +1043,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-end gap-3 border-t border-slate-100 pt-4">
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
               <button
                 type="button"
                 onClick={() => setActivePortfolio(null)}
@@ -1067,8 +1063,8 @@ export default function HomePage() {
       )}
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-slate-50 px-4 py-10 sm:px-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-slate-600 sm:flex-row">
+      <footer className="border-t border-slate-200 bg-slate-50 px-4 py-8 sm:px-6 sm:py-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-center text-sm text-slate-600 sm:flex-row sm:text-left">
           <div>
             <span className="rakib-multicolor-text font-extrabold">RAKIB</span>{" "}
             — Ideas. Creativity. Technology.
