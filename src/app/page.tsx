@@ -110,7 +110,7 @@ export default function HomePage() {
           <div className="animate-pulse-glow pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-indigo-100/60 blur-3xl" />
 
           <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 md:py-20">
-            <div className="animate-fade-up space-y-6 md:col-span-7">
+            <div className="animate-fade-up space-y-6 md:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-800 shadow-2xs">
                 <span className="h-2 w-2 animate-ping rounded-full bg-blue-600" />
                 <span>Available for Projects • Ideas. Creativity. Technology.</span>
@@ -161,25 +161,19 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="md:col-span-5">
-              <div className="animate-float-slow mx-auto max-w-sm rounded-2xl border border-slate-200/90 bg-white p-4 shadow-lg ring-1 ring-slate-900/5 transition duration-300 hover:shadow-xl">
-                <div className="group relative aspect-square w-full overflow-hidden rounded-xl bg-slate-100">
+            <div className="md:col-span-6">
+              <div className="animate-float-slow mx-auto w-full max-w-lg rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-lg ring-1 ring-slate-900/5 transition duration-300 hover:shadow-xl">
+                <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-950">
                   <img
                     src="/Profile.png"
                     alt="Rakib — Ideas. Creativity. Technology."
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className="h-full w-full object-contain object-center transition duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent p-4 text-white">
-                    <p className="text-sm font-bold tracking-wide">RAKIB</p>
-                    <p className="text-[11px] text-slate-200">
-                      Web • Android • Brand &amp; AI Creative
-                    </p>
-                  </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-600">
+                <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-600">
                   <span className="font-semibold text-slate-900">
-                    Open for Collaborations
+                    RAKIB • Open for Collaborations
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
                     <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
