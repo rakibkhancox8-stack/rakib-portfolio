@@ -6,7 +6,11 @@ import Navbar from "@/components/Navbar";
 type PortfolioItem = {
   id: string;
   title: string;
-  category: "Web Development" | "App Development" | "Graphic & Video" | "AI & Branding";
+  category:
+    | "Web Development"
+    | "App Development"
+    | "Graphic & Video"
+    | "AI & Branding";
   type: string;
   status: string;
   summary: string;
@@ -340,12 +344,40 @@ export default function HomePage() {
             transform: scale(1.08);
           }
         }
-        @keyframes gradientShift {
-          0%, 100% {
+        @keyframes multiColorMask {
+          0% {
             background-position: 0% 50%;
           }
           50% {
             background-position: 100% 50%;
+          }
+          100% {
+            background-position: 0% 50%;
+          }
+        }
+        @keyframes flagFlyContinuous {
+          0% {
+            transform: perspective(420px) rotateY(-12deg) rotateZ(-1.8deg) skewY(-2.5deg);
+          }
+          25% {
+            transform: perspective(420px) rotateY(9deg) rotateZ(1.5deg) skewY(2.5deg);
+          }
+          50% {
+            transform: perspective(420px) rotateY(-9deg) rotateZ(-1.2deg) skewY(-2deg);
+          }
+          75% {
+            transform: perspective(420px) rotateY(11deg) rotateZ(1.8deg) skewY(2.5deg);
+          }
+          100% {
+            transform: perspective(420px) rotateY(-12deg) rotateZ(-1.8deg) skewY(-2.5deg);
+          }
+        }
+        @keyframes flagWindSweep {
+          0% {
+            transform: translateX(-130%) skewX(-20deg);
+          }
+          65%, 100% {
+            transform: translateX(230%) skewX(-20deg);
           }
         }
         @keyframes softBounceDot {
@@ -368,9 +400,29 @@ export default function HomePage() {
         .animate-pulse-glow {
           animation: pulseGlow 5.5s ease-in-out infinite;
         }
-        .animate-gradient-text {
-          background-size: 200% auto;
-          animation: gradientShift 4.5s ease infinite;
+        .rakib-multicolor-text {
+          background-image: linear-gradient(
+            90deg,
+            #1d4ed8,
+            #06b6d4,
+            #9333ea,
+            #ec4899,
+            #f59e0b,
+            #10b981,
+            #2563eb
+          );
+          background-size: 320% 320%;
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          animation: multiColorMask 3.8s ease-in-out infinite;
+        }
+        .bd-full-flag-fly {
+          transform-origin: left center;
+          animation: flagFlyContinuous 2.9s ease-in-out infinite;
+        }
+        .bd-full-flag-wind {
+          animation: flagWindSweep 3s ease-in-out infinite;
         }
         .animate-soft-dot {
           animation: softBounceDot 1.8s ease-in-out infinite;
@@ -394,8 +446,8 @@ export default function HomePage() {
           <div className="animate-pulse-glow pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-blue-200/50 blur-3xl" />
           <div className="animate-pulse-glow pointer-events-none absolute bottom-0 -left-24 h-80 w-80 rounded-full bg-indigo-200/45 blur-3xl" />
 
-          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-12 md:py-20">
-            <div className="animate-fade-up space-y-6 md:col-span-6">
+          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-12 md:py-16">
+            <div className="animate-fade-up space-y-5 md:col-span-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/90 px-3.5 py-1.5 text-xs font-semibold text-blue-800 shadow-2xs transition duration-300 hover:border-blue-300 hover:bg-blue-100/70">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75" />
@@ -406,8 +458,8 @@ export default function HomePage() {
 
               <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
                 Hello, I&apos;m{" "}
-                <span className="animate-gradient-text bg-gradient-to-r from-blue-700 via-indigo-600 to-blue-500 bg-clip-text text-transparent">
-                  Rakib.
+                <span className="rakib-multicolor-text inline-block">
+                  RAKIB.
                 </span>
               </h1>
 
@@ -416,7 +468,37 @@ export default function HomePage() {
                 technology.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              {/* Flying Bangladesh Flag Banner filling the space under RAKIB */}
+              <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-3.5 shadow-sm ring-1 ring-slate-900/5">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-3.5">
+                    <div
+                      aria-label="Flying Flag of Bangladesh"
+                      className="bd-full-flag-fly relative h-12 w-20 shrink-0 overflow-hidden rounded-md border border-emerald-950/20 bg-[#006A4E] shadow-md"
+                    >
+                      <span className="absolute top-1/2 left-[44%] h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F42A41] shadow-[0_0_10px_rgba(244,42,65,0.45)]" />
+                      <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-white/15" />
+                      <span className="bd-full-flag-wind pointer-events-none absolute inset-y-0 w-7 bg-white/30 blur-[1px]" />
+                    </div>
+
+                    <div>
+                      <p className="rakib-multicolor-text text-sm font-extrabold tracking-wide">
+                        RAKIB • BANGLADESH
+                      </p>
+                      <p className="text-xs font-medium text-slate-600">
+                        Flying Flag Animation • Ideas. Creativity. Technology.
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                    <span className="h-1.5 w-1.5 animate-ping rounded-full bg-emerald-500" />
+                    Live Motion
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 pt-1">
                 <a
                   href="#portfolio"
                   className="group relative overflow-hidden rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-lg hover:shadow-blue-700/20 active:translate-y-0"
@@ -438,7 +520,7 @@ export default function HomePage() {
                 </a>
               </div>
 
-              <div className="grid max-w-md grid-cols-3 gap-3 pt-2 text-left">
+              <div className="grid max-w-md grid-cols-3 gap-3 pt-1 text-left">
                 <div className="group rounded-xl border border-slate-200/90 bg-white/90 px-3 py-2.5 shadow-2xs transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
                   <p className="text-sm font-bold text-slate-900 transition group-hover:text-blue-700">
                     Web &amp; App
@@ -472,7 +554,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-600">
-                  <span className="font-semibold text-slate-900">
+                  <span className="rakib-multicolor-text font-extrabold">
                     RAKIB • Open for Collaborations
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
@@ -988,8 +1070,8 @@ export default function HomePage() {
       <footer className="border-t border-slate-200 bg-slate-50 px-4 py-10 sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-slate-600 sm:flex-row">
           <div>
-            <span className="font-bold text-slate-900">RAKIB</span> — Ideas.
-            Creativity. Technology.
+            <span className="rakib-multicolor-text font-extrabold">RAKIB</span>{" "}
+            — Ideas. Creativity. Technology.
           </div>
 
           <p className="text-xs text-slate-500">
