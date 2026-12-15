@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 
 type CategoryName =
-  | "Web Development"
   | "App Development"
+  | "Web Development"
   | "Graphic & Video"
   | "AI & Branding";
 
@@ -44,21 +44,6 @@ function CategoryIcon({
   className?: string;
 }) {
   switch (category) {
-    case "Web Development":
-      return (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className={className}
-        >
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <path d="M3 9h18" />
-          <path d="M8 14l2 2-2 2" />
-          <path d="M13 18h3" />
-        </svg>
-      );
     case "App Development":
       return (
         <svg
@@ -72,6 +57,21 @@ function CategoryIcon({
           <path d="M11 18h2" />
           <circle cx="12" cy="9.5" r="2.2" />
           <path d="M8.8 14.2c.8-1.1 2-1.7 3.2-1.7s2.4.6 3.2 1.7" />
+        </svg>
+      );
+    case "Web Development":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className={className}
+        >
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 9h18" />
+          <path d="M8 14l2 2-2 2" />
+          <path d="M13 18h3" />
         </svg>
       );
     case "Graphic & Video":
@@ -114,19 +114,19 @@ const categoryTheme: Record<
     previewBg: string;
   }
 > = {
-  "Web Development": {
-    badgeBg: "bg-blue-50 text-blue-700 border-blue-200",
-    cardBorder: "hover:border-blue-300",
-    topBar: "from-blue-600 to-cyan-500",
-    accentText: "text-blue-700",
-    previewBg: "from-slate-900 via-blue-950 to-slate-900",
-  },
   "App Development": {
     badgeBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
     cardBorder: "hover:border-emerald-300",
     topBar: "from-emerald-600 to-teal-500",
     accentText: "text-emerald-700",
     previewBg: "from-slate-900 via-emerald-950 to-slate-900",
+  },
+  "Web Development": {
+    badgeBg: "bg-blue-50 text-blue-700 border-blue-200",
+    cardBorder: "hover:border-blue-300",
+    topBar: "from-blue-600 to-cyan-500",
+    accentText: "text-blue-700",
+    previewBg: "from-slate-900 via-blue-950 to-slate-900",
   },
   "Graphic & Video": {
     badgeBg: "bg-purple-50 text-purple-700 border-purple-200",
@@ -147,88 +147,88 @@ const categoryTheme: Record<
 const portfolioItems: PortfolioItem[] = [
   {
     id: "app-smartlook-ui",
-    title: "SmartLookAI Mobile App UI",
+    title: "SmartLookAI Android App",
     category: "App Development",
     type: "Android App",
     status: "In Progress",
     summary:
-      "Android virtual makeover and AI assistant app featuring a creator profile screen, style preview cards and smooth mobile navigation.",
+      "Android virtual makeover and smart chat assistant app with creator profile card, style preview and clean mobile screen flow.",
     simpleSample:
-      "Simple Sample: Profile Header + Style Switcher + Instant Preview Screen.",
-    previewLabel: "SmartLookAI App Screen",
-    previewSub: "Profile & AI Style Preview",
+      "Work Sample: Profile Header + Style Selector + Live Preview Screen.",
+    previewLabel: "SmartLookAI • Screen 1 & 2",
+    previewSub: "Virtual Makeover & Chat UI",
     previewScreens: [
       {
         screenTitle: "Screen 01 • Profile & Style Hub",
-        screenNote: "User avatar frame, quick style presets & active status.",
+        screenNote: "Creator profile frame, quick presets & active status.",
       },
       {
-        screenTitle: "Screen 02 • AI Look Preview",
-        screenNote: "Clean before/after comparison card & action button.",
+        screenTitle: "Screen 02 • Makeover Preview",
+        screenNote: "Clean comparison card & instant action button.",
       },
     ],
     highlights: [
       "Native Android layout with clean card hierarchy and spacing",
-      "Profile-focused visual card designed for mobile screens",
-      "Structured screens for fast everyday interactions",
+      "Profile visual preview integrated inside mobile screens",
+      "Structured screens for smooth everyday mobile use",
     ],
     stackOrTools: ["Android Studio", "Java & XML", "Material UI"],
   },
   {
-    id: "app-business-manager",
-    title: "HisabNote & Order Tracker App",
+    id: "app-hisabnote-ui",
+    title: "HisabNote & Record App",
     category: "App Development",
     type: "Android App",
     status: "Completed",
     summary:
-      "Practical Android utility app for tracking daily entries, records and account summaries with an operator profile card.",
+      "Practical Android utility app for tracking daily entries, records and summaries with operator profile card and list view.",
     simpleSample:
-      "Simple Sample: Operator Card + Quick Entry Form + Summary List.",
-    previewLabel: "HisabNote App Screen",
-    previewSub: "Daily Records & Summary View",
+      "Work Sample: Operator Card + Entry Form + Summary List Screen.",
+    previewLabel: "HisabNote • Screen 1 & 2",
+    previewSub: "Daily Records & Summary UI",
     previewScreens: [
       {
-        screenTitle: "Screen 01 • Dashboard & Summary",
+        screenTitle: "Screen 01 • Summary Dashboard",
         screenNote: "Quick totals, recent entries & operator profile badge.",
       },
       {
-        screenTitle: "Screen 02 • Record Entry View",
-        screenNote: "Simple input fields for fast daily record keeping.",
+        screenTitle: "Screen 02 • Entry & Filter List",
+        screenNote: "Simple input fields & organized record list.",
       },
     ],
     highlights: [
-      "Easy-to-read summary blocks for daily tracking",
-      "Organized screen flow without cluttered menus",
-      "Built for reliable mobile record management",
+      "Clear summary cards for fast daily record tracking",
+      "Clean form and list screens without clutter",
+      "Built for reliable mobile data handling",
     ],
     stackOrTools: ["Java & XML", "SQLite / Firebase", "Android UI"],
   },
   {
-    id: "app-creator-hub",
-    title: "Creator & Client Support App",
+    id: "app-service-hub-ui",
+    title: "Service & Support Mobile App",
     category: "App Development",
     type: "Android App",
     status: "Active",
     summary:
-      "Mobile service & support interface showing creator profile, quick service categories and status updates on a clean phone frame.",
+      "Mobile service & support interface featuring creator profile preview, service categories and status cards.",
     simpleSample:
-      "Simple Sample: Creator Profile Banner + Service List + Status Card.",
-    previewLabel: "Creator Hub App Screen",
-    previewSub: "Services & Status Mobile UI",
+      "Work Sample: Profile Banner + Service Cards + Status Screen.",
+    previewLabel: "Service App • Screen 1 & 2",
+    previewSub: "Service Hub & Status UI",
     previewScreens: [
       {
-        screenTitle: "Screen 01 • Creator Card",
-        screenNote: "Profile preview with quick service shortcuts.",
+        screenTitle: "Screen 01 • Creator & Services",
+        screenNote: "Profile card with quick service category buttons.",
       },
       {
-        screenTitle: "Screen 02 • Service Status",
-        screenNote: "Clear progress status & direct inquiry action.",
+        screenTitle: "Screen 02 • Ticket & Status",
+        screenNote: "Clear status updates & direct action flow.",
       },
     ],
     highlights: [
-      "Mobile-first screen proportions with clear typography",
-      "Visual profile integration inside phone preview cards",
-      "Smooth card layout for service & update tracking",
+      "Mobile-first screen proportions with crisp typography",
+      "Profile preview displayed cleanly inside app screen cards",
+      "Organized flow for client requests and updates",
     ],
     stackOrTools: ["Android Studio", "XML Layouts", "Mobile UX"],
   },
@@ -241,8 +241,8 @@ const portfolioItems: PortfolioItem[] = [
     summary:
       "Responsive web storefront layout with hero banner, featured showcase and clear navigation across mobile and desktop.",
     simpleSample:
-      "Simple Sample: Hero Section + Showcase Grid + Action CTA.",
-    previewLabel: "Web Storefront Preview",
+      "Work Sample: Hero Section + Showcase Grid + Quick Action CTA.",
+    previewLabel: "Storefront Web Preview",
     previewSub: "Responsive Web Layout",
     highlights: [
       "Clean desktop and mobile responsive grids",
@@ -260,7 +260,7 @@ const portfolioItems: PortfolioItem[] = [
     summary:
       "Multi-section interactive portfolio with category filtering, service inspector and modal detail views.",
     simpleSample:
-      "Simple Sample: Filter Tabs + Interactive Cards + Detail Modal.",
+      "Work Sample: Filter Tabs + Interactive Cards + Detail Modal.",
     highlights: [
       "Smooth scroll progress and hover transitions",
       "Interactive category & service selection states",
@@ -277,7 +277,7 @@ const portfolioItems: PortfolioItem[] = [
     summary:
       "High-contrast thumbnails, social graphics and video frame compositions built around a clear subject and short hook.",
     simpleSample:
-      "Simple Sample: Subject Focus + Bold Hook + Paced Video Cut.",
+      "Work Sample: Subject Focus + Bold Hook + Paced Video Cut.",
     previewLabel: "Graphic & Video Frame",
     previewSub: "Visual Composition & Cut",
     highlights: [
@@ -296,7 +296,7 @@ const portfolioItems: PortfolioItem[] = [
     summary:
       "Cohesive personal brand identity combining clean typography, animated motion and practical AI-assisted workflows.",
     simpleSample:
-      "Simple Sample: Brand Identity + Motion Accent + Smart AI Flow.",
+      "Work Sample: Brand Identity + Motion Accent + Smart AI Flow.",
     previewLabel: "Brand & AI Showcase",
     previewSub: "Identity & Creative Flow",
     highlights: [
@@ -316,7 +316,7 @@ const servicesList: ServiceItem[] = [
     shortDesc:
       "Native Android apps with clean screens, forms, lists and mobile previews.",
     sampleWork:
-      "Simple Sample: Profile & Dashboard screen + Detail/Form screen + List view.",
+      "Work Sample: Profile & Dashboard screen + Detail/Form screen + List view.",
     deliverables: [
       "Android Studio screens & navigation flow",
       "Profile/card UI & structured mobile lists",
@@ -330,7 +330,7 @@ const servicesList: ServiceItem[] = [
     shortDesc:
       "Modern, responsive websites with clean sections and interactive features.",
     sampleWork:
-      "Simple Sample: Hero banner + Feature/Project cards + Inquiry CTA.",
+      "Work Sample: Hero banner + Feature/Project cards + Inquiry CTA.",
     deliverables: [
       "Responsive Next.js / React pages",
       "Smooth animations & interactive UI",
@@ -344,7 +344,7 @@ const servicesList: ServiceItem[] = [
     shortDesc:
       "Thumbnails, social banners, AI video concepts and clean video edits.",
     sampleWork:
-      "Simple Sample: Eye-catching visual card + short paced edit with clean flow.",
+      "Work Sample: Eye-catching visual card + short paced edit with clean flow.",
     deliverables: [
       "Thumbnails, posters & promotional visuals",
       "Video cuts, pacing & AI-assisted visuals",
@@ -358,7 +358,7 @@ const servicesList: ServiceItem[] = [
     shortDesc:
       "Cohesive brand styling paired with smart AI workflows for everyday speed.",
     sampleWork:
-      "Simple Sample: Brand look & feel + reusable templates + AI workflow setup.",
+      "Work Sample: Brand look & feel + reusable templates + AI workflow setup.",
     deliverables: [
       "Consistent brand visual direction",
       "Smart AI content & workflow assistance",
@@ -371,30 +371,35 @@ const skillGroups: Array<{
   category: CategoryName;
   items: string[];
   simpleExample: string;
+  previewTag: string;
 }> = [
   {
     category: "App Development",
     items: ["Android Studio", "Java & XML", "Firebase", "SQLite"],
     simpleExample:
-      "Simple Work: App screens, profile cards, forms & list views.",
+      "Work Sample: App screens, profile cards, forms & list views.",
+    previewTag: "Mobile UI & Screens",
   },
   {
     category: "Web Development",
     items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     simpleExample:
-      "Simple Work: Landing pages, responsive grids & interactive modals.",
+      "Work Sample: Landing pages, responsive grids & interactive modals.",
+    previewTag: "Web Layouts & UI",
   },
   {
     category: "Graphic & Video",
     items: ["Thumbnails", "Product Retouching", "Video Editing", "AI Video"],
     simpleExample:
-      "Simple Work: Promo banners, visual cards & short video cuts.",
+      "Work Sample: Promo banners, visual cards & short video cuts.",
+    previewTag: "Visual & Video Cuts",
   },
   {
     category: "AI & Branding",
     items: ["Brand Identity", "AI Workflows", "UI Direction", "Problem Solving"],
     simpleExample:
-      "Simple Work: Cohesive brand styling & faster AI-assisted drafts.",
+      "Work Sample: Cohesive brand styling & faster AI-assisted drafts.",
+    previewTag: "Brand & AI Flow",
   },
 ];
 
@@ -686,7 +691,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Portfolio Section with Category Icons, Visual Previews & Clickable Details */}
+        {/* Portfolio Section with Category Icons, PNG Profile Displays & Work Samples */}
         <section
           id="portfolio"
           className="mx-auto max-w-6xl border-b border-slate-200 px-4 py-12 sm:px-6 sm:py-16"
@@ -697,12 +702,12 @@ export default function HomePage() {
                 Portfolio
               </p>
               <h2 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
-                Category Looks &amp; Work Samples
+                Categories, PNG Displays &amp; Work Samples
               </h2>
             </div>
             <p className="max-w-md text-sm text-slate-600">
-              Each category has its own icon, style and preview—click any card
-              for full details and screens.
+              Filter by category or click any card to inspect screens, highlights
+              and work samples.
             </p>
           </div>
 
@@ -760,12 +765,12 @@ export default function HomePage() {
                       </span>
                     </div>
 
-                    {/* Visual Preview Frame using /Profile.png */}
+                    {/* PNG Profile Display Frame */}
                     <div
                       className={`rounded-xl bg-gradient-to-br p-3 text-white ${theme.previewBg}`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-slate-800">
                           <img
                             src="/Profile.png"
                             alt={project.title}
@@ -780,9 +785,8 @@ export default function HomePage() {
                             {project.previewSub}
                           </p>
                           {project.previewScreens && (
-                            <p className="mt-1 text-[10px] font-medium text-emerald-300">
-                              {project.previewScreens.length} App Screens
-                              Included
+                            <p className="mt-1 text-[10px] font-semibold text-emerald-300">
+                              {project.previewScreens.length} App Screens Ready
                             </p>
                           )}
                         </div>
@@ -807,7 +811,7 @@ export default function HomePage() {
                     <span
                       className={`inline-flex items-center gap-1 font-semibold transition duration-300 group-hover:translate-x-1 ${theme.accentText}`}
                     >
-                      <span>See Details</span>
+                      <span>View Details</span>
                       <span>→</span>
                     </span>
                   </div>
@@ -817,7 +821,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Interactive Services Section with Category Icons & Samples */}
+        {/* Interactive Services Section with Category Icons & PNG Previews */}
         <section
           id="services"
           className="border-b border-slate-200 bg-slate-50/70 px-4 py-12 sm:px-6 sm:py-16"
@@ -828,10 +832,11 @@ export default function HomePage() {
                 Services
               </p>
               <h2 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
-                Click Any Service to See Details &amp; Work Sample
+                Click Any Service to Explore Details &amp; Work Sample
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Every service category has its own icon and simple work sample.
+                Select any service card below to view deliverables and a
+                practical sample.
               </p>
             </div>
 
@@ -875,28 +880,31 @@ export default function HomePage() {
               })}
             </div>
 
-            {/* Active Service Detail Panel */}
+            {/* Active Service Detail Panel with PNG Display */}
             <div className="mt-8 rounded-2xl border border-blue-200 bg-white p-5 shadow-sm sm:p-8">
               <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center">
-                <div className="flex items-start gap-3">
-                  <div
-                    className={`mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
-                      categoryTheme[activeService.category].badgeBg
-                    }`}
-                  >
-                    <CategoryIcon
-                      category={activeService.category}
-                      className="h-5 w-5"
-                    />
-                  </div>
+                <div className="flex items-center gap-3.5">
+                  <img
+                    src="/Profile.png"
+                    alt={activeService.title}
+                    className="h-14 w-14 shrink-0 rounded-xl border border-slate-200 object-cover"
+                  />
                   <div>
-                    <span className="text-xs font-semibold tracking-wider text-blue-700 uppercase">
-                      {activeService.category}
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
+                        categoryTheme[activeService.category].badgeBg
+                      }`}
+                    >
+                      <CategoryIcon
+                        category={activeService.category}
+                        className="h-3 w-3"
+                      />
+                      <span>{activeService.category}</span>
                     </span>
-                    <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                    <h3 className="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">
                       {activeService.title}
                     </h3>
-                    <p className="mt-1 text-sm text-slate-600">
+                    <p className="mt-0.5 text-sm text-slate-600">
                       {activeService.shortDesc}
                     </p>
                   </div>
@@ -938,7 +946,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Skills Overview Section with Icons & Simple Work Examples */}
+        {/* Skills Overview Section with Category Icons & PNG Displays */}
         <section
           id="skills"
           className="mx-auto max-w-6xl border-b border-slate-200 px-4 py-12 sm:px-6 sm:py-16"
@@ -948,11 +956,11 @@ export default function HomePage() {
               Skills
             </p>
             <h2 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
-              Category Skills &amp; Simple Work
+              Category Skills, PNG Previews &amp; Work Samples
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Each skill group includes its category icon, core tools and a
-              simple practical example.
+              Each skill category shows its icon, PNG preview, tools and simple
+              work example.
             </p>
           </div>
 
@@ -977,6 +985,23 @@ export default function HomePage() {
                       <h3 className="text-base font-bold text-slate-900 transition group-hover:text-blue-700">
                         {group.category}
                       </h3>
+                    </div>
+
+                    {/* PNG Display Strip inside Skill Card */}
+                    <div className="mt-3.5 flex items-center gap-2.5 rounded-xl border border-slate-100 bg-slate-50 p-2.5">
+                      <img
+                        src="/Profile.png"
+                        alt={group.category}
+                        className="h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover"
+                      />
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-bold text-slate-800">
+                          {group.previewTag}
+                        </p>
+                        <p className="truncate text-[11px] text-slate-500">
+                          {group.category}
+                        </p>
+                      </div>
                     </div>
 
                     <ul className="mt-4 space-y-2 text-sm text-slate-600">
@@ -1177,7 +1202,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Portfolio Detail Modal with App Screenshots/Screen Previews */}
+      {/* Portfolio Detail Modal with PNG Screen Cards */}
       {activePortfolio && (
         <div
           onClick={() => setActivePortfolio(null)}
@@ -1220,7 +1245,7 @@ export default function HomePage() {
             </div>
 
             <div className="mt-4 space-y-4">
-              {/* Visual Preview with Profile Image */}
+              {/* PNG Preview Banner */}
               <div className="flex items-center gap-4 rounded-xl bg-slate-900 p-3.5 text-white">
                 <img
                   src="/Profile.png"
@@ -1237,7 +1262,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Multiple Screen Cards (especially for App Development) */}
+              {/* Multiple App Screens (for App Development items) */}
               {activePortfolio.previewScreens && (
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {activePortfolio.previewScreens.map((scr) => (
@@ -1249,7 +1274,7 @@ export default function HomePage() {
                         <img
                           src="/Profile.png"
                           alt={scr.screenTitle}
-                          className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 object-cover"
+                          className="h-12 w-12 shrink-0 rounded-lg border border-slate-200 object-cover"
                         />
                         <div className="min-w-0">
                           <p className="truncate text-xs font-bold text-slate-900">
