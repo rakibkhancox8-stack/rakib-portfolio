@@ -420,11 +420,11 @@ const categories: Array<"All" | CategoryName> = [
   "AI & Branding",
 ];
 
-const ENGLISH_WELCOME_VOICE =
-  "Welcome to Rakib's portfolio. Ideas, Creativity, Technology. Here you can explore work samples and portfolio projects across App Development, Web Development, Graphic and Video editing, and AI Branding. You can order any project directly or message Rakib on WhatsApp.";
+const ROMANTIC_ENGLISH_VOICE =
+  "Hey there... welcome to Rakib's world. Where ideas whisper, creativity breathes, and technology brings dreams to life. Take your time exploring apps, websites, visuals, and brand stories crafted with heart.";
 
-const BANGLA_WELCOME_VOICE =
-  "রাকিবের পোর্টফলিও ওয়েবসাইটে আপনাকে স্বাগতম। আইডিয়াস, ক্রিয়েটিভিটি, টেকনোলজি। এখানে অ্যাপ ডেভেলপমেন্ট, ওয়েব ডেভেলপমেন্ট, গ্রাফিক ও ভিডিও এডিটিং এবং এআই ব্র্যান্ডিংয়ের কাজের নমুনা ও পোর্টফলিও বিস্তারিত রয়েছে। আপনি যেকোনো কাজ সরাসরি অর্ডার করতে পারেন অথবা হোয়াটসঅ্যাপে মেসেজ পাঠাতে পারেন।";
+const ROMANTIC_BANGLA_VOICE =
+  "স্বাগতম... রাকিবের পোর্টফলিওতে আপনাকে আন্তরিক ভালোবাসা ও শুভেচ্ছা। যেখানে প্রতিটি ভাবনায় আছে মমতা, সৃজনশীলতায় আছে ছোঁয়া, আর প্রযুক্তিতে আছে নতুন স্বপ্নের পথচলা। ঘুরে দেখুন কাজের নমুনাগুলো, আর ভালো লাগলে সরাসরি কথা বলুন।";
 
 export default function HomePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -439,31 +439,47 @@ export default function HomePage() {
   );
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  const hasAutoSpokenRef = useRef(false);
+  const romanticAudioRef = useRef<HTMLAudioElement | null>(null);
 
-  const speakBilingualWelcome = useCallback(() => {
+  const playRomanticSpeechSynthesis = useCallback(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      setIsSpeaking(false);
       return;
     }
 
     try {
       window.speechSynthesis.cancel();
-
       const voices = window.speechSynthesis.getVoices();
-      const englishVoice =
-        voices.find((v) => v.lang.toLowerCase().startsWith("en")) || null;
-      const banglaVoice =
-        voices.find((v) => v.lang.toLowerCase().startsWith("bn")) || null;
 
-      const enUtterance = new SpeechSynthesisUtterance(ENGLISH_WELCOME_VOICE);
-      enUtterance.lang = englishVoice?.lang || "en-US";
-      if (englishVoice) enUtterance.voice = englishVoice;
-      enUtterance.rate = 0.98;
+      const enVoice =
+        voices.find(
+          (v) =>
+            v.lang.toLowerCase().startsWith("en") &&
+            /female|samantha|victoria|zira|aria|jenny|ava/i.test(v.name)
+        ) ||
+        voices.find((v) => v.lang.toLowerCase().startsWith("en")) ||
+        null;
 
-      const bnUtterance = new SpeechSynthesisUtterance(BANGLA_WELCOME_VOICE);
-      bnUtterance.lang = banglaVoice?.lang || "bn-BD";
-      if (banglaVoice) bnUtterance.voice = banglaVoice;
-      bnUtterance.rate = 0.95;
+      const bnVoice =
+        voices.find(
+          (v) =>
+            v.lang.toLowerCase().startsWith("bn") &&
+            /female|tanisha|nabanita|priyanka/i.test(v.name)
+        ) ||
+        voices.find((v) => v.lang.toLowerCase().startsWith("bn")) ||
+        null;
+
+      const enUtterance = new SpeechSynthesisUtterance(ROMANTIC_ENGLISH_VOICE);
+      enUtterance.lang = enVoice?.lang || "en-US";
+      if (enVoice) enUtterance.voice = enVoice;
+      enUtterance.rate = 0.88;
+      enUtterance.pitch = 1.08;
+
+      const bnUtterance = new SpeechSynthesisUtterance(ROMANTIC_BANGLA_VOICE);
+      bnUtterance.lang = bnVoice?.lang || "bn-BD";
+      if (bnVoice) bnUtterance.voice = bnVoice;
+      bnUtterance.rate = 0.86;
+      bnUtterance.pitch = 1.06;
 
       enUtterance.onstart = () => setIsSpeaking(true);
       bnUtterance.onstart = () => setIsSpeaking(true);
@@ -475,18 +491,30 @@ export default function HomePage() {
 
       window.speechSynthesis.speak(enUtterance);
       window.speechSynthesis.speak(bnUtterance);
-      hasAutoSpokenRef.current = true;
     } catch {
       setIsSpeaking(false);
     }
   }, []);
 
-  const stopVoice = useCallback(() => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
+  // Once started on click, subsequent clicks do NOT stop it until completion
+  const handleProfileClickRomanticVoice = useCallback(() => {
+    if (isSpeaking) {
+      return;
     }
-    setIsSpeaking(false);
-  }, []);
+
+    setIsSpeaking(true);
+
+    const audioEl = romanticAudioRef.current;
+    if (audioEl && audioEl.getAttribute("src")) {
+      audioEl.currentTime = 0;
+      audioEl.play().catch(() => {
+        playRomanticSpeechSynthesis();
+      });
+      return;
+    }
+
+    playRomanticSpeechSynthesis();
+  }, [isSpeaking, playRomanticSpeechSynthesis]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -504,49 +532,6 @@ export default function HomePage() {
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-      return;
-    }
-
-    const triggerOnce = () => {
-      if (!hasAutoSpokenRef.current) {
-        speakBilingualWelcome();
-      }
-    };
-
-    const timer = window.setTimeout(() => {
-      triggerOnce();
-    }, 350);
-
-    const onVoicesChanged = () => {
-      if (!hasAutoSpokenRef.current) {
-        triggerOnce();
-      }
-    };
-
-    const onFirstUserGesture = () => {
-      if (!hasAutoSpokenRef.current) {
-        triggerOnce();
-      }
-    };
-
-    window.speechSynthesis.addEventListener("voiceschanged", onVoicesChanged);
-    window.addEventListener("pointerdown", onFirstUserGesture, { once: true });
-    window.addEventListener("keydown", onFirstUserGesture, { once: true });
-
-    return () => {
-      window.clearTimeout(timer);
-      window.speechSynthesis.removeEventListener(
-        "voiceschanged",
-        onVoicesChanged
-      );
-      window.removeEventListener("pointerdown", onFirstUserGesture);
-      window.removeEventListener("keydown", onFirstUserGesture);
-      window.speechSynthesis.cancel();
-    };
-  }, [speakBilingualWelcome]);
 
   const filteredPortfolio =
     selectedCategory === "All"
@@ -681,6 +666,16 @@ export default function HomePage() {
       <Navbar />
 
       <main className="w-full">
+        <audio
+          ref={romanticAudioRef}
+          src="/romantic-welcome.mp3"
+          preload="metadata"
+          onEnded={() => setIsSpeaking(false)}
+          onError={() => {
+            // Fallback to browser romantic speech synthesis when custom MP3 is not added
+          }}
+        />
+
         {/* Hero Section */}
         <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 via-white to-slate-50/70">
           <div className="animate-pulse-glow pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-200/50 blur-3xl sm:h-80 sm:w-80" />
@@ -688,24 +683,14 @@ export default function HomePage() {
 
           <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-10 sm:gap-10 sm:px-6 md:grid-cols-12 md:py-16">
             <div className="animate-fade-up min-w-0 space-y-5 md:col-span-6">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-blue-200 bg-blue-50/90 px-3 py-1.5 text-[11px] font-semibold text-blue-800 shadow-2xs sm:px-3.5 sm:text-xs">
-                  <span className="relative flex h-2.5 w-2.5 shrink-0">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-600" />
-                  </span>
-                  <span className="truncate">
-                    Available for Projects - Ideas. Creativity. Technology.
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={isSpeaking ? stopVoice : speakBilingualWelcome}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700 shadow-2xs transition hover:border-blue-300 hover:text-blue-700 sm:text-xs"
-                >
-                  <span>{isSpeaking ? "Stop Voice" : "Play EN + BN Voice"}</span>
-                </button>
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-blue-200 bg-blue-50/90 px-3 py-1.5 text-[11px] font-semibold text-blue-800 shadow-2xs sm:px-3.5 sm:text-xs">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-600" />
+                </span>
+                <span className="truncate">
+                  Available for Projects - Ideas. Creativity. Technology.
+                </span>
               </div>
 
               <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
@@ -796,7 +781,19 @@ export default function HomePage() {
             </div>
 
             <div className="animate-fade-up-delay min-w-0 md:col-span-6">
-              <div className="animate-float-slow mx-auto w-full max-w-lg rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-lg ring-1 ring-slate-900/5 transition duration-500 hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-900/10 sm:p-3">
+              <div
+                onClick={handleProfileClickRomanticVoice}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleProfileClickRomanticVoice();
+                  }
+                }}
+                aria-label="Click profile image to play romantic English and Bangla welcome voice"
+                className="animate-float-slow mx-auto w-full max-w-lg cursor-pointer rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-lg ring-1 ring-slate-900/5 transition duration-500 hover:border-rose-300 hover:shadow-2xl hover:shadow-rose-900/10 sm:p-3"
+              >
                 <div className="group relative w-full overflow-hidden rounded-xl">
                   <img
                     src="/Profile.png"
@@ -808,11 +805,13 @@ export default function HomePage() {
 
                 <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600">
                   <span className="rakib-multicolor-text truncate font-extrabold">
-                    RAKIB - Open for Collaborations
+                    {isSpeaking
+                      ? "Playing Romantic Voice (EN + BN)..."
+                      : "Click Photo for Romantic Voice (EN + BN)"}
                   </span>
                   <span className="inline-flex shrink-0 items-center gap-1.5 font-medium text-emerald-700">
                     <span className="animate-soft-dot h-2 w-2 rounded-full bg-emerald-500" />
-                    Active
+                    {isSpeaking ? "Speaking" : "Active"}
                   </span>
                 </div>
               </div>
