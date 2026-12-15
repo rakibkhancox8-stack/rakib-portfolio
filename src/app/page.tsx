@@ -582,28 +582,56 @@ export default function HomePage() {
         }
         @keyframes bdFlagWaveTop {
           0%, 100% {
-            transform: perspective(420px) rotateY(-12deg) skewY(-2deg);
+            transform: perspective(420px) rotateY(-14deg) skewY(-2.5deg);
           }
           50% {
-            transform: perspective(420px) rotateY(12deg) skewY(2deg);
+            transform: perspective(420px) rotateY(14deg) skewY(2.5deg);
           }
         }
         @keyframes fourCornerPulse {
           0%, 100% {
             transform: scale(1);
-            opacity: 0.9;
+            opacity: 0.85;
           }
           50% {
-            transform: scale(1.22);
+            transform: scale(1.25);
             opacity: 1;
           }
         }
-        @keyframes borderOrbitSweep {
-          0% {
-            background-position: 0% 50%;
+        @keyframes orbitSlow {
+          from {
+            transform: rotate(0deg);
           }
-          100% {
-            background-position: 200% 50%;
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        @keyframes particleDriftA {
+          0%, 100% {
+            transform: translate(0px, 0px) scale(1);
+            opacity: 0.45;
+          }
+          50% {
+            transform: translate(14px, -10px) scale(1.35);
+            opacity: 0.95;
+          }
+        }
+        @keyframes particleDriftB {
+          0%, 100% {
+            transform: translate(0px, 0px) scale(1);
+            opacity: 0.4;
+          }
+          50% {
+            transform: translate(-12px, 10px) scale(1.3);
+            opacity: 0.9;
+          }
+        }
+        @keyframes minarBreathe {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-3px);
           }
         }
         @keyframes softBounceDot {
@@ -645,22 +673,22 @@ export default function HomePage() {
         }
         .bd-top-flag-wave {
           transform-origin: left center;
-          animation: bdFlagWaveTop 2.6s ease-in-out infinite;
+          animation: bdFlagWaveTop 2.5s ease-in-out infinite;
         }
         .four-corner-node {
           animation: fourCornerPulse 2s ease-in-out infinite;
         }
-        .four-corner-frame {
-          background-image: linear-gradient(
-            90deg,
-            #006a4e,
-            #10b981,
-            #f42a41,
-            #2563eb,
-            #006a4e
-          );
-          background-size: 200% 200%;
-          animation: borderOrbitSweep 5s linear infinite;
+        .bd-orbit-ring {
+          animation: orbitSlow 16s linear infinite;
+        }
+        .bd-particle-a {
+          animation: particleDriftA 4.2s ease-in-out infinite;
+        }
+        .bd-particle-b {
+          animation: particleDriftB 5s ease-in-out infinite;
+        }
+        .bd-minar-breathe {
+          animation: minarBreathe 3.2s ease-in-out infinite;
         }
         .animate-soft-dot {
           animation: softBounceDot 1.8s ease-in-out infinite;
@@ -696,49 +724,62 @@ export default function HomePage() {
 
           <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-8 sm:gap-10 sm:px-6 md:grid-cols-12 md:py-14">
             <div className="animate-fade-up min-w-0 space-y-5 md:col-span-6">
-              {/* Four-Corner Animated Showcase Box at Top: Bangladesh Flag + Shaheed Minar */}
-              <div className="four-corner-frame relative rounded-2xl p-[2px] shadow-md">
-                <div className="relative overflow-hidden rounded-[14px] bg-gradient-to-r from-emerald-950 via-slate-900 to-emerald-950 px-4 py-3 text-white">
-                  {/* Four Corner Accent Brackets */}
-                  <span className="four-corner-node pointer-events-none absolute top-1.5 left-1.5 h-3 w-3 rounded-tl-md border-t-2 border-l-2 border-emerald-400" />
-                  <span className="four-corner-node pointer-events-none absolute top-1.5 right-1.5 h-3 w-3 rounded-tr-md border-t-2 border-r-2 border-rose-400" />
-                  <span className="four-corner-node pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 rounded-bl-md border-b-2 border-l-2 border-rose-400" />
-                  <span className="four-corner-node pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 rounded-br-md border-b-2 border-r-2 border-emerald-400" />
+              {/* Unique Bangladesh Stage Animation across Upper Space (Flag + Shaheed Minar + 4-Corner Motion + Floating Particles) */}
+              <div className="relative overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 p-4 text-white shadow-xl sm:p-5">
+                {/* Ambient Floating Particles */}
+                <span className="bd-particle-a pointer-events-none absolute top-4 left-12 h-2.5 w-2.5 rounded-full bg-emerald-400/80 blur-[1px]" />
+                <span className="bd-particle-b pointer-events-none absolute top-7 right-16 h-3 w-3 rounded-full bg-[#F42A41]/80 blur-[1px]" />
+                <span className="bd-particle-a pointer-events-none absolute bottom-4 left-1/3 h-2 w-2 rounded-full bg-amber-300/80" />
+                <span className="bd-particle-b pointer-events-none absolute right-8 bottom-5 h-2.5 w-2.5 rounded-full bg-emerald-300/75" />
 
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    {/* Waving Bangladesh Flag */}
-                    <div className="flex items-end gap-1.5">
-                      <span className="h-12 w-1 rounded-full bg-amber-300" />
-                      <div
-                        aria-label="Flag of Bangladesh"
-                        className="bd-top-flag-wave relative h-9 w-14 overflow-hidden rounded-xs border border-white/20 bg-[#006A4E] shadow-sm"
-                      >
-                        <span className="absolute top-1/2 left-[44%] h-4.5 w-4.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F42A41]" />
+                {/* Four Corner Animated Brackets */}
+                <span className="four-corner-node pointer-events-none absolute top-2.5 left-2.5 h-4 w-4 rounded-tl-lg border-t-2 border-l-2 border-emerald-400" />
+                <span className="four-corner-node pointer-events-none absolute top-2.5 right-2.5 h-4 w-4 rounded-tr-lg border-t-2 border-r-2 border-[#F42A41]" />
+                <span className="four-corner-node pointer-events-none absolute bottom-2.5 left-2.5 h-4 w-4 rounded-bl-lg border-b-2 border-l-2 border-[#F42A41]" />
+                <span className="four-corner-node pointer-events-none absolute bottom-2.5 right-2.5 h-4 w-4 rounded-br-lg border-b-2 border-r-2 border-emerald-400" />
+
+                <div className="relative z-10 grid grid-cols-1 items-center gap-4 sm:grid-cols-12">
+                  {/* Left: Orbiting Emblem + Waving Bangladesh Flag */}
+                  <div className="flex items-center justify-center gap-3 sm:col-span-5 sm:justify-start">
+                    <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
+                      <span className="bd-orbit-ring pointer-events-none absolute inset-0 rounded-full border border-dashed border-emerald-300/60" />
+                      <div className="flex items-end gap-1">
+                        <span className="h-11 w-1 rounded-full bg-amber-300" />
+                        <div
+                          aria-label="Flag of Bangladesh"
+                          className="bd-top-flag-wave relative h-7 w-11 overflow-hidden rounded-xs border border-white/25 bg-[#006A4E] shadow-md"
+                        >
+                          <span className="absolute top-1/2 left-[44%] h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F42A41]" />
+                        </div>
                       </div>
                     </div>
 
-                    {/* Center Bangladesh Identity Label */}
-                    <div className="min-w-0 flex-1 text-center sm:text-left">
-                      <p className="text-[11px] font-bold tracking-wider text-emerald-300 uppercase">
-                        Bangladesh • বাংলা ও বিশ্ব
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold tracking-widest text-emerald-300 uppercase">
+                        বাংলাদেশ • BD
                       </p>
-                      <p className="truncate text-xs font-medium text-slate-200">
-                        শহিদ মিনার ও জাতীয় পতাকা — গর্বের বাংলাদেশ
+                      <p className="text-xs font-semibold text-white">
+                        জাতীয় পতাকা ও শহিদ মিনার
+                      </p>
+                      <p className="text-[10px] text-slate-300">
+                        Heritage &amp; Pride
                       </p>
                     </div>
+                  </div>
 
-                    {/* Central Shaheed Minar Monument SVG */}
+                  {/* Right: Animated Shaheed Minar Stage */}
+                  <div className="flex items-center justify-center sm:col-span-7 sm:justify-end">
                     <div
-                      aria-label="Shaheed Minar"
-                      className="flex shrink-0 items-end gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5"
+                      aria-label="Shaheed Minar Monument"
+                      className="bd-minar-breathe flex items-end gap-1.5 rounded-2xl border border-white/15 bg-white/10 px-4 py-2.5 backdrop-blur-xs"
                     >
-                      <span className="h-5 w-1.5 rounded-t-xs bg-slate-200" />
-                      <span className="h-7 w-1.5 rounded-t-xs bg-white" />
-                      <div className="flex h-9 w-7 flex-col items-center justify-start rounded-t-sm border-t-2 border-rose-500 bg-white pt-1">
-                        <span className="h-5 w-0.5 bg-slate-800" />
+                      <span className="h-6 w-2 rounded-t-xs bg-slate-200/90" />
+                      <span className="h-8 w-2 rounded-t-xs bg-white" />
+                      <div className="flex h-11 w-9 flex-col items-center justify-start rounded-t-md border-t-2 border-[#F42A41] bg-white pt-1.5 shadow-xs">
+                        <span className="h-6 w-0.5 bg-slate-800" />
                       </div>
-                      <span className="h-7 w-1.5 rounded-t-xs bg-white" />
-                      <span className="h-5 w-1.5 rounded-t-xs bg-slate-200" />
+                      <span className="h-8 w-2 rounded-t-xs bg-white" />
+                      <span className="h-6 w-2 rounded-t-xs bg-slate-200/90" />
                     </div>
                   </div>
                 </div>
