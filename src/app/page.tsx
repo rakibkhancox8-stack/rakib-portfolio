@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 
 type CategoryName =
@@ -35,6 +36,12 @@ type ServiceItem = {
   sampleWork: string;
   deliverables: string[];
 };
+
+const WHATSAPP_NUMBER = "8801835053834";
+
+function buildWhatsAppUrl(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
 
 function CategoryIcon({
   category,
@@ -413,6 +420,12 @@ const categories: Array<"All" | CategoryName> = [
   "AI & Branding",
 ];
 
+const ENGLISH_WELCOME_VOICE =
+  "Welcome to Rakib's portfolio. Ideas, Creativity, Technology. Here you can explore work samples and portfolio projects across App Development, Web Development, Graphic and Video editing, and AI Branding. You can order any project directly or message Rakib on WhatsApp.";
+
+const BANGLA_WELCOME_VOICE =
+  "রাকিবের পোর্টফলিও ওয়েবসাইটে আপনাকে স্বাগতম। আইডিয়াস, ক্রিয়েটিভিটি, টেকনোলজি। এখানে অ্যাপ ডেভেলপমেন্ট, ওয়েব ডেভেলপমেন্ট, গ্রাফিক ও ভিডিও এডিটিং এবং এআই ব্র্যান্ডিংয়ের কাজের নমুনা ও পোর্টফলিও বিস্তারিত রয়েছে। আপনি যেকোনো কাজ সরাসরি অর্ডার করতে পারেন অথবা হোয়াটসঅ্যাপে মেসেজ পাঠাতে পারেন।";
+
 export default function HomePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState<"All" | CategoryName>(
@@ -424,6 +437,56 @@ export default function HomePage() {
   const [activeService, setActiveService] = useState<ServiceItem>(
     servicesList[0]
   );
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  const hasAutoSpokenRef = useRef(false);
+
+  const speakBilingualWelcome = useCallback(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      return;
+    }
+
+    try {
+      window.speechSynthesis.cancel();
+
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoice =
+        voices.find((v) => v.lang.toLowerCase().startsWith("en")) || null;
+      const banglaVoice =
+        voices.find((v) => v.lang.toLowerCase().startsWith("bn")) || null;
+
+      const enUtterance = new SpeechSynthesisUtterance(ENGLISH_WELCOME_VOICE);
+      enUtterance.lang = englishVoice?.lang || "en-US";
+      if (englishVoice) enUtterance.voice = englishVoice;
+      enUtterance.rate = 0.98;
+
+      const bnUtterance = new SpeechSynthesisUtterance(BANGLA_WELCOME_VOICE);
+      bnUtterance.lang = banglaVoice?.lang || "bn-BD";
+      if (banglaVoice) bnUtterance.voice = banglaVoice;
+      bnUtterance.rate = 0.95;
+
+      enUtterance.onstart = () => setIsSpeaking(true);
+      bnUtterance.onstart = () => setIsSpeaking(true);
+      bnUtterance.onend = () => setIsSpeaking(false);
+      bnUtterance.onerror = () => setIsSpeaking(false);
+      enUtterance.onerror = () => {
+        setIsSpeaking(false);
+      };
+
+      window.speechSynthesis.speak(enUtterance);
+      window.speechSynthesis.speak(bnUtterance);
+      hasAutoSpokenRef.current = true;
+    } catch {
+      setIsSpeaking(false);
+    }
+  }, []);
+
+  const stopVoice = useCallback(() => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setIsSpeaking(false);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -441,6 +504,49 @@ export default function HomePage() {
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      return;
+    }
+
+    const triggerOnce = () => {
+      if (!hasAutoSpokenRef.current) {
+        speakBilingualWelcome();
+      }
+    };
+
+    const timer = window.setTimeout(() => {
+      triggerOnce();
+    }, 350);
+
+    const onVoicesChanged = () => {
+      if (!hasAutoSpokenRef.current) {
+        triggerOnce();
+      }
+    };
+
+    const onFirstUserGesture = () => {
+      if (!hasAutoSpokenRef.current) {
+        triggerOnce();
+      }
+    };
+
+    window.speechSynthesis.addEventListener("voiceschanged", onVoicesChanged);
+    window.addEventListener("pointerdown", onFirstUserGesture, { once: true });
+    window.addEventListener("keydown", onFirstUserGesture, { once: true });
+
+    return () => {
+      window.clearTimeout(timer);
+      window.speechSynthesis.removeEventListener(
+        "voiceschanged",
+        onVoicesChanged
+      );
+      window.removeEventListener("pointerdown", onFirstUserGesture);
+      window.removeEventListener("keydown", onFirstUserGesture);
+      window.speechSynthesis.cancel();
+    };
+  }, [speakBilingualWelcome]);
 
   const filteredPortfolio =
     selectedCategory === "All"
@@ -582,14 +688,24 @@ export default function HomePage() {
 
           <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 py-10 sm:gap-10 sm:px-6 md:grid-cols-12 md:py-16">
             <div className="animate-fade-up min-w-0 space-y-5 md:col-span-6">
-              <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-blue-200 bg-blue-50/90 px-3 py-1.5 text-[11px] font-semibold text-blue-800 shadow-2xs sm:px-3.5 sm:text-xs">
-                <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-600" />
-                </span>
-                <span className="truncate">
-                  Available for Projects - Ideas. Creativity. Technology.
-                </span>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-blue-200 bg-blue-50/90 px-3 py-1.5 text-[11px] font-semibold text-blue-800 shadow-2xs sm:px-3.5 sm:text-xs">
+                  <span className="relative flex h-2.5 w-2.5 shrink-0">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-75" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-blue-600" />
+                  </span>
+                  <span className="truncate">
+                    Available for Projects - Ideas. Creativity. Technology.
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={isSpeaking ? stopVoice : speakBilingualWelcome}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700 shadow-2xs transition hover:border-blue-300 hover:text-blue-700 sm:text-xs"
+                >
+                  <span>{isSpeaking ? "Stop Voice" : "Play EN + BN Voice"}</span>
+                </button>
               </div>
 
               <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
@@ -638,11 +754,22 @@ export default function HomePage() {
                   <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition duration-700 group-hover:translate-x-full" />
                 </a>
 
-                <a
+                <Link
                   href="/hire-me"
                   className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-900 shadow-2xs transition duration-300 hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-800 active:translate-y-0 sm:px-5 sm:py-3 sm:text-sm"
                 >
                   Hire Me
+                </Link>
+
+                <a
+                  href={buildWhatsAppUrl(
+                    "Hello Rakib! I visited your portfolio and would like to discuss a project."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-2xs transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-700 active:translate-y-0 sm:px-5 sm:py-3 sm:text-sm"
+                >
+                  WhatsApp Message
                 </a>
               </div>
 
@@ -693,7 +820,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Portfolio Section with Category Icons, PNG Profile Displays & Work Samples */}
+        {/* Portfolio Section with Category Icons, PNG Profile Displays, Order & WhatsApp Buttons */}
         <section
           id="portfolio"
           className="mx-auto max-w-6xl border-b border-slate-200 px-4 py-12 sm:px-6 sm:py-16"
@@ -704,12 +831,12 @@ export default function HomePage() {
                 Portfolio
               </p>
               <h2 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
-                Categories, PNG Displays &amp; Work Samples
+                Categories, PNG Displays &amp; Direct Order
               </h2>
             </div>
             <p className="max-w-md text-sm text-slate-600">
-              Filter by category or click any card to inspect screens, highlights
-              and work samples.
+              Click any card for details, or order directly / message on
+              WhatsApp from any portfolio item.
             </p>
           </div>
 
@@ -722,7 +849,7 @@ export default function HomePage() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition duration-200 ${
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition duration-200 ${
                     active
                       ? "bg-blue-700 text-white shadow-sm"
                       : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
@@ -740,6 +867,13 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {filteredPortfolio.map((project) => {
               const theme = categoryTheme[project.category];
+              const orderHref = `/hire-me?project=${encodeURIComponent(
+                project.title
+              )}&category=${encodeURIComponent(project.category)}`;
+              const waHref = buildWhatsAppUrl(
+                `Hello Rakib! I want to order/discuss "${project.title}" (${project.category}).`
+              );
+
               return (
                 <article
                   key={project.id}
@@ -808,14 +942,39 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
-                    <span>{project.type}</span>
-                    <span
-                      className={`inline-flex items-center gap-1 font-semibold transition duration-300 group-hover:translate-x-1 ${theme.accentText}`}
-                    >
-                      <span>View Details</span>
-                      <span>-&gt;</span>
-                    </span>
+                  {/* Action Buttons inside each Portfolio Card */}
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="mt-5 space-y-2.5 border-t border-slate-100 pt-4"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Link
+                        href={orderHref}
+                        className="flex-1 rounded-lg bg-blue-700 px-3 py-2 text-center text-xs font-semibold text-white transition hover:bg-blue-800"
+                      >
+                        Order Now
+                      </Link>
+                      <a
+                        href={waHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 rounded-lg bg-emerald-600 px-3 py-2 text-center text-xs font-semibold text-white transition hover:bg-emerald-700"
+                      >
+                        WhatsApp
+                      </a>
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs text-slate-500">
+                      <span>{project.type}</span>
+                      <button
+                        type="button"
+                        onClick={() => setActivePortfolio(project)}
+                        className={`inline-flex cursor-pointer items-center gap-1 font-semibold transition hover:underline ${theme.accentText}`}
+                      >
+                        <span>View Details</span>
+                        <span>-&gt;</span>
+                      </button>
+                    </div>
                   </div>
                 </article>
               );
@@ -837,8 +996,8 @@ export default function HomePage() {
                 Click Any Service to Explore Details &amp; Work Sample
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Select any service card below to view deliverables and a
-                practical sample.
+                Select any service card below to view deliverables, order or
+                message on WhatsApp.
               </p>
             </div>
 
@@ -851,7 +1010,7 @@ export default function HomePage() {
                     key={service.id}
                     type="button"
                     onClick={() => setActiveService(service)}
-                    className={`group rounded-xl border p-5 text-left transition duration-300 ease-out hover:-translate-y-1 ${
+                    className={`group cursor-pointer rounded-xl border p-5 text-left transition duration-300 ease-out hover:-translate-y-1 ${
                       isSelected
                         ? "border-blue-600 bg-blue-50/70 shadow-md ring-1 ring-blue-600/20"
                         : "border-slate-200 bg-white shadow-sm hover:border-blue-300 hover:shadow-md"
@@ -912,12 +1071,26 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <a
-                  href="/hire-me"
-                  className="inline-flex w-full items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800 sm:w-auto"
-                >
-                  Order This Service -&gt;
-                </a>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Link
+                    href={`/hire-me?service=${encodeURIComponent(
+                      activeService.title
+                    )}&category=${encodeURIComponent(activeService.category)}`}
+                    className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800"
+                  >
+                    Order This Service -&gt;
+                  </Link>
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Hello Rakib! I need "${activeService.title}" (${activeService.category}).`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
               </div>
 
               <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-12">
@@ -1125,12 +1298,24 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <a
-                  href="/hire-me"
-                  className="mt-6 w-full rounded-lg bg-blue-700 px-5 py-3 text-center text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-blue-800"
-                >
-                  Work With Me -&gt;
-                </a>
+                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                  <Link
+                    href="/hire-me"
+                    className="flex-1 rounded-lg bg-blue-700 px-4 py-3 text-center text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-blue-800"
+                  >
+                    Work With Me -&gt;
+                  </Link>
+                  <a
+                    href={buildWhatsAppUrl(
+                      "Hello Rakib! I want to contact you regarding a project."
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 rounded-lg bg-emerald-600 px-4 py-3 text-center text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-700"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -1179,18 +1364,28 @@ export default function HomePage() {
                 </h2>
                 <p className="text-sm leading-relaxed text-slate-300">
                   Have a website, mobile app, design or creative technology
-                  project in mind? Send your project details or reach out directly
-                  to Rakibul Hasan.
+                  project in mind? Order directly or send a WhatsApp message to
+                  Rakibul Hasan.
                 </p>
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <a
+                <Link
                   href="/hire-me"
                   className="group/btn relative overflow-hidden rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-blue-500"
                 >
                   <span className="relative z-10">Send Project Inquiry</span>
                   <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition duration-700 group-hover/btn:translate-x-full" />
+                </Link>
+                <a
+                  href={buildWhatsAppUrl(
+                    "Hello Rakib! I want to start a project with you."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-emerald-500"
+                >
+                  Message on WhatsApp
                 </a>
                 <a
                   href="#portfolio"
@@ -1204,7 +1399,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Portfolio Detail Modal with PNG Screen Cards */}
+      {/* Portfolio Detail Modal with PNG Screen Cards, Direct Order & WhatsApp */}
       {activePortfolio && (
         <div
           onClick={() => setActivePortfolio(null)}
@@ -1240,7 +1435,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setActivePortfolio(null)}
-                className="shrink-0 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100"
+                className="shrink-0 cursor-pointer rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 hover:bg-slate-100"
               >
                 Close X
               </button>
@@ -1326,20 +1521,32 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
               <button
                 type="button"
                 onClick={() => setActivePortfolio(null)}
-                className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 Back
               </button>
               <a
-                href="/hire-me"
+                href={buildWhatsAppUrl(
+                  `Hello Rakib! I want to message you about "${activePortfolio.title}" (${activePortfolio.category}).`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+              >
+                WhatsApp Message
+              </a>
+              <Link
+                href={`/hire-me?project=${encodeURIComponent(
+                  activePortfolio.title
+                )}&category=${encodeURIComponent(activePortfolio.category)}`}
                 className="rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800"
               >
-                Start Similar Project -&gt;
-              </a>
+                Order Similar Project -&gt;
+              </Link>
             </div>
           </div>
         </div>
