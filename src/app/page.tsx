@@ -3,18 +3,26 @@
 import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 
+type CategoryName =
+  | "Web Development"
+  | "App Development"
+  | "Graphic & Video"
+  | "AI & Branding";
+
 type PortfolioItem = {
   id: string;
   title: string;
-  category:
-    | "Web Development"
-    | "App Development"
-    | "Graphic & Video"
-    | "AI & Branding";
+  category: CategoryName;
   type: string;
   status: string;
   summary: string;
   simpleSample: string;
+  previewLabel: string;
+  previewSub: string;
+  previewScreens?: Array<{
+    screenTitle: string;
+    screenNote: string;
+  }>;
   highlights: string[];
   stackOrTools: string[];
 };
@@ -22,128 +30,279 @@ type PortfolioItem = {
 type ServiceItem = {
   id: string;
   title: string;
+  category: CategoryName;
   shortDesc: string;
   sampleWork: string;
   deliverables: string[];
 };
 
+function CategoryIcon({
+  category,
+  className = "h-4 w-4",
+}: {
+  category: CategoryName;
+  className?: string;
+}) {
+  switch (category) {
+    case "Web Development":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className={className}
+        >
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 9h18" />
+          <path d="M8 14l2 2-2 2" />
+          <path d="M13 18h3" />
+        </svg>
+      );
+    case "App Development":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className={className}
+        >
+          <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+          <path d="M11 18h2" />
+          <circle cx="12" cy="9.5" r="2.2" />
+          <path d="M8.8 14.2c.8-1.1 2-1.7 3.2-1.7s2.4.6 3.2 1.7" />
+        </svg>
+      );
+    case "Graphic & Video":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className={className}
+        >
+          <rect x="2.5" y="5" width="14" height="14" rx="2" />
+          <path d="M16.5 10l5-3v10l-5-3v-4z" />
+          <circle cx="8" cy="11" r="1.5" />
+        </svg>
+      );
+    case "AI & Branding":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className={className}
+        >
+          <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z" />
+          <path d="M18.5 15l.9 2.1L21.5 18l-2.1.9-.9 2.1-.9-2.1L16 18l2.1-.9.4-2.1z" />
+        </svg>
+      );
+  }
+}
+
+const categoryTheme: Record<
+  CategoryName,
+  {
+    badgeBg: string;
+    cardBorder: string;
+    topBar: string;
+    accentText: string;
+    previewBg: string;
+  }
+> = {
+  "Web Development": {
+    badgeBg: "bg-blue-50 text-blue-700 border-blue-200",
+    cardBorder: "hover:border-blue-300",
+    topBar: "from-blue-600 to-cyan-500",
+    accentText: "text-blue-700",
+    previewBg: "from-slate-900 via-blue-950 to-slate-900",
+  },
+  "App Development": {
+    badgeBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    cardBorder: "hover:border-emerald-300",
+    topBar: "from-emerald-600 to-teal-500",
+    accentText: "text-emerald-700",
+    previewBg: "from-slate-900 via-emerald-950 to-slate-900",
+  },
+  "Graphic & Video": {
+    badgeBg: "bg-purple-50 text-purple-700 border-purple-200",
+    cardBorder: "hover:border-purple-300",
+    topBar: "from-purple-600 to-pink-500",
+    accentText: "text-purple-700",
+    previewBg: "from-slate-900 via-purple-950 to-slate-900",
+  },
+  "AI & Branding": {
+    badgeBg: "bg-amber-50 text-amber-800 border-amber-200",
+    cardBorder: "hover:border-amber-300",
+    topBar: "from-amber-500 to-orange-600",
+    accentText: "text-amber-700",
+    previewBg: "from-slate-900 via-amber-950 to-slate-900",
+  },
+};
+
 const portfolioItems: PortfolioItem[] = [
+  {
+    id: "app-smartlook-ui",
+    title: "SmartLookAI Mobile App UI",
+    category: "App Development",
+    type: "Android App",
+    status: "In Progress",
+    summary:
+      "Android virtual makeover and AI assistant app featuring a creator profile screen, style preview cards and smooth mobile navigation.",
+    simpleSample:
+      "Simple Sample: Profile Header + Style Switcher + Instant Preview Screen.",
+    previewLabel: "SmartLookAI App Screen",
+    previewSub: "Profile & AI Style Preview",
+    previewScreens: [
+      {
+        screenTitle: "Screen 01 • Profile & Style Hub",
+        screenNote: "User avatar frame, quick style presets & active status.",
+      },
+      {
+        screenTitle: "Screen 02 • AI Look Preview",
+        screenNote: "Clean before/after comparison card & action button.",
+      },
+    ],
+    highlights: [
+      "Native Android layout with clean card hierarchy and spacing",
+      "Profile-focused visual card designed for mobile screens",
+      "Structured screens for fast everyday interactions",
+    ],
+    stackOrTools: ["Android Studio", "Java & XML", "Material UI"],
+  },
+  {
+    id: "app-business-manager",
+    title: "HisabNote & Order Tracker App",
+    category: "App Development",
+    type: "Android App",
+    status: "Completed",
+    summary:
+      "Practical Android utility app for tracking daily entries, records and account summaries with an operator profile card.",
+    simpleSample:
+      "Simple Sample: Operator Card + Quick Entry Form + Summary List.",
+    previewLabel: "HisabNote App Screen",
+    previewSub: "Daily Records & Summary View",
+    previewScreens: [
+      {
+        screenTitle: "Screen 01 • Dashboard & Summary",
+        screenNote: "Quick totals, recent entries & operator profile badge.",
+      },
+      {
+        screenTitle: "Screen 02 • Record Entry View",
+        screenNote: "Simple input fields for fast daily record keeping.",
+      },
+    ],
+    highlights: [
+      "Easy-to-read summary blocks for daily tracking",
+      "Organized screen flow without cluttered menus",
+      "Built for reliable mobile record management",
+    ],
+    stackOrTools: ["Java & XML", "SQLite / Firebase", "Android UI"],
+  },
+  {
+    id: "app-creator-hub",
+    title: "Creator & Client Support App",
+    category: "App Development",
+    type: "Android App",
+    status: "Active",
+    summary:
+      "Mobile service & support interface showing creator profile, quick service categories and status updates on a clean phone frame.",
+    simpleSample:
+      "Simple Sample: Creator Profile Banner + Service List + Status Card.",
+    previewLabel: "Creator Hub App Screen",
+    previewSub: "Services & Status Mobile UI",
+    previewScreens: [
+      {
+        screenTitle: "Screen 01 • Creator Card",
+        screenNote: "Profile preview with quick service shortcuts.",
+      },
+      {
+        screenTitle: "Screen 02 • Service Status",
+        screenNote: "Clear progress status & direct inquiry action.",
+      },
+    ],
+    highlights: [
+      "Mobile-first screen proportions with clear typography",
+      "Visual profile integration inside phone preview cards",
+      "Smooth card layout for service & update tracking",
+    ],
+    stackOrTools: ["Android Studio", "XML Layouts", "Mobile UX"],
+  },
   {
     id: "web-storefront",
     title: "PoshakGhor Storefront UI",
     category: "Web Development",
-    type: "Brand Project",
+    type: "Web Platform",
     status: "Completed",
     summary:
-      "Clean mobile-first shopping layout with clear sections, product spotlight and fast page flow.",
+      "Responsive web storefront layout with hero banner, featured showcase and clear navigation across mobile and desktop.",
     simpleSample:
-      "Simple Sample: Homepage Hero + Product Grid + Quick Order CTA with fast loading layout.",
+      "Simple Sample: Hero Section + Showcase Grid + Action CTA.",
+    previewLabel: "Web Storefront Preview",
+    previewSub: "Responsive Web Layout",
     highlights: [
-      "Responsive layout for mobile and desktop screens",
-      "Clear product presentation and easy navigation",
-      "Structured sections built for quick visitor action",
+      "Clean desktop and mobile responsive grids",
+      "Fast section flow with clear call-to-action buttons",
+      "Structured layout ready for live deployment",
     ],
     stackOrTools: ["Next.js", "TypeScript", "Tailwind CSS"],
   },
   {
-    id: "web-landing",
-    title: "Agency & Service Landing Page",
+    id: "web-portfolio-system",
+    title: "RAKIB Interactive Portfolio Web",
     category: "Web Development",
-    type: "Concept Build",
+    type: "Web App",
     status: "Completed",
     summary:
-      "Modern service showcase page structured to explain offers clearly and collect client inquiries.",
+      "Multi-section interactive portfolio with category filtering, service inspector and modal detail views.",
     simpleSample:
-      "Simple Sample: Headline + 3-Step Process + Inquiry Form section for service businesses.",
+      "Simple Sample: Filter Tabs + Interactive Cards + Detail Modal.",
     highlights: [
-      "Clean visual hierarchy with readable typography",
-      "Direct call-to-action flow toward project inquiry",
-      "Smooth hover and scroll transitions",
+      "Smooth scroll progress and hover transitions",
+      "Interactive category & service selection states",
+      "Optimized for mobile, tablet and desktop screens",
     ],
     stackOrTools: ["React", "Next.js", "Tailwind CSS"],
   },
   {
-    id: "app-smartlook",
-    title: "SmartLookAI Android App",
-    category: "App Development",
-    type: "Personal Project",
-    status: "In Progress",
-    summary:
-      "Android virtual makeover and smart chat assistant app designed with modern mobile UI.",
-    simpleSample:
-      "Simple Sample: Style Preview Screen + Prompt Input Card + Result View layout.",
-    highlights: [
-      "Clean Android screens built for smooth mobile usability",
-      "Organized feature flow for visual & chat interactions",
-      "Practical structure ready for ongoing feature expansion",
-    ],
-    stackOrTools: ["Android Studio", "Java & XML", "AI API"],
-  },
-  {
-    id: "app-erp-notes",
-    title: "Business & Utility Mobile Tools",
-    category: "App Development",
-    type: "Personal Project",
-    status: "Completed",
-    summary:
-      "Practical Android tools focused on everyday tracking, quick notes and organized records.",
-    simpleSample:
-      "Simple Sample: Entry Form + Summary Card + Search/Filter list view.",
-    highlights: [
-      "Simple entry screens for fast daily tracking",
-      "Structured local & cloud data handling",
-      "Focus on clarity rather than cluttered menus",
-    ],
-    stackOrTools: ["Java & XML", "Firebase", "SQLite"],
-  },
-  {
-    id: "gv-thumbnail",
-    title: "High-Impact Thumbnail & Poster Pack",
+    id: "gv-thumbnail-pack",
+    title: "Creator Thumbnail & Promo Visuals",
     category: "Graphic & Video",
-    type: "Creative Work",
+    type: "Visual & Video",
     status: "Completed",
     summary:
-      "Bold contrast thumbnails, promotional banners and social visuals made to grab attention fast.",
+      "High-contrast thumbnails, social graphics and video frame compositions built around a clear subject and short hook.",
     simpleSample:
-      "Simple Sample: Focal Subject + Short 2–3 Word Hook + Clean Contrast Frame.",
+      "Simple Sample: Subject Focus + Bold Hook + Paced Video Cut.",
+    previewLabel: "Graphic & Video Frame",
+    previewSub: "Visual Composition & Cut",
     highlights: [
-      "Strong focal point and readable text sizing",
-      "Balanced colors tailored for social feeds",
-      "Consistent visual style across multiple posts",
+      "Strong visual focal point with balanced contrast",
+      "Clean framing suited for social & video previews",
+      "Smooth pacing and consistent visual tone",
     ],
-    stackOrTools: ["Visual Design", "Layout Framing", "Color Balance"],
+    stackOrTools: ["Graphic Layout", "Video Editing", "AI Visuals"],
   },
   {
-    id: "gv-short-edit",
-    title: "Short Video Cut & AI Reel Flow",
-    category: "Graphic & Video",
-    type: "Creative Work",
-    status: "Completed",
-    summary:
-      "Paced short-form edits and AI-assisted visuals with clean transitions and clear storytelling.",
-    simpleSample:
-      "Simple Sample: 3s Hook Cut + Rhythm Pacing + Clean Captions & Ending Frame.",
-    highlights: [
-      "Tight pacing to keep viewers engaged early",
-      "Clean scene transitions and visual rhythm",
-      "Formatted for social and promotional sharing",
-    ],
-    stackOrTools: ["Video Editing", "AI Video", "Pacing & Cuts"],
-  },
-  {
-    id: "ai-brand-system",
-    title: "RAKIB Brand & Visual Identity",
+    id: "ai-brand-identity",
+    title: "RAKIB Brand & AI Workflow",
     category: "AI & Branding",
-    type: "Personal Brand",
+    type: "Brand & AI",
     status: "Active",
     summary:
-      "Cohesive digital identity uniting clean typography, modern UI and smart AI workflows.",
+      "Cohesive personal brand identity combining clean typography, animated motion and practical AI-assisted workflows.",
     simpleSample:
-      "Simple Sample: Brand Tagline + Palette & Card System + Interactive Portfolio.",
+      "Simple Sample: Brand Identity + Motion Accent + Smart AI Flow.",
+    previewLabel: "Brand & AI Showcase",
+    previewSub: "Identity & Creative Flow",
     highlights: [
-      "Unified look across hero, cards and sections",
-      "Practical AI workflow to speed up creative drafts",
-      "Clear positioning: Ideas. Creativity. Technology.",
+      "Consistent visual identity across web and social touchpoints",
+      "Practical AI tools for faster creative iteration",
+      "Clear tagline: Ideas. Creativity. Technology.",
     ],
     stackOrTools: ["Brand Identity", "AI Workflows", "UI Direction"],
   },
@@ -151,139 +310,107 @@ const portfolioItems: PortfolioItem[] = [
 
 const servicesList: ServiceItem[] = [
   {
-    id: "website-design",
-    title: "Website Design",
-    shortDesc: "Clean, modern layouts focused on clarity and user comfort.",
-    sampleWork:
-      "Simple Sample: Hero banner, feature cards, clean spacing and mobile-friendly grid layout.",
-    deliverables: [
-      "Responsive section layout & visual hierarchy",
-      "Clean card, button and form styling",
-      "Mobile & desktop layout polish",
-    ],
-  },
-  {
-    id: "website-development",
-    title: "Website Development",
-    shortDesc: "Fast, structured web pages built with modern web tools.",
-    sampleWork:
-      "Simple Sample: Interactive portfolio grid, smooth navigation and inquiry/contact flow.",
-    deliverables: [
-      "Component-based Next.js / React pages",
-      "Smooth animations and interactive states",
-      "Cloud deployment ready structure",
-    ],
-  },
-  {
-    id: "graphic-design",
-    title: "Graphic Design",
-    shortDesc: "Eye-catching banners, thumbnails, flyers and brand graphics.",
-    sampleWork:
-      "Simple Sample: Social promo banner with clear headline, balanced spacing and sharp focus.",
-    deliverables: [
-      "Social media graphics & promotional visuals",
-      "Thumbnails & campaign visual assets",
-      "Consistent brand color & type styling",
-    ],
-  },
-  {
-    id: "branding",
-    title: "Branding",
-    shortDesc: "Consistent visual identity that makes a brand memorable.",
-    sampleWork:
-      "Simple Sample: Tagline pairing, color direction and matching card/profile presentation.",
-    deliverables: [
-      "Brand visual direction & mood consistency",
-      "Profile & presentation visual alignment",
-      "Clean first-impression styling",
-    ],
-  },
-  {
-    id: "ai-video-production",
-    title: "AI Video Production",
-    shortDesc: "Modern AI-assisted video concepts and creative visuals.",
-    sampleWork:
-      "Simple Sample: Concept script + AI visual scenes + clean sequence assembly.",
-    deliverables: [
-      "Creative concept & scene planning",
-      "AI-generated visual sequences",
-      "Ready-to-share promotional or concept clips",
-    ],
-  },
-  {
-    id: "video-editing",
-    title: "Video Editing",
-    shortDesc: "Clean cuts, smooth flow and engaging presentation for videos.",
-    sampleWork:
-      "Simple Sample: Trimmed pauses, smooth cuts, clear pacing and clean closing frame.",
-    deliverables: [
-      "Rough cut & clean pacing edits",
-      "Smooth transitions & visual polish",
-      "Social & presentation ready exports",
-    ],
-  },
-  {
-    id: "android-app-development",
+    id: "android-app-dev",
     title: "Android App Development",
-    shortDesc: "Practical native Android apps with clear screens and features.",
+    category: "App Development",
+    shortDesc:
+      "Native Android apps with clean screens, forms, lists and mobile previews.",
     sampleWork:
-      "Simple Sample: Dashboard screen, detail/form screen and database-backed list view.",
+      "Simple Sample: Profile & Dashboard screen + Detail/Form screen + List view.",
     deliverables: [
-      "XML & Java Android screens and navigation",
-      "Form inputs, lists and data integration",
-      "Usable mobile-first workflows",
+      "Android Studio screens & navigation flow",
+      "Profile/card UI & structured mobile lists",
+      "Clean, responsive mobile usability",
     ],
   },
   {
-    id: "digital-tech-solutions",
-    title: "Digital Technology Solutions",
-    shortDesc: "Smart digital workflows combining web, app and AI tools.",
+    id: "web-dev-design",
+    title: "Website Design & Development",
+    category: "Web Development",
+    shortDesc:
+      "Modern, responsive websites with clean sections and interactive features.",
     sampleWork:
-      "Simple Sample: Connecting web/app forms with structured tracking and faster workflows.",
+      "Simple Sample: Hero banner + Feature/Project cards + Inquiry CTA.",
     deliverables: [
-      "Practical problem solving across web & mobile",
-      "AI-assisted productivity & content workflows",
-      "Clear, reliable digital setup",
+      "Responsive Next.js / React pages",
+      "Smooth animations & interactive UI",
+      "Ready-to-host modern web structure",
+    ],
+  },
+  {
+    id: "graphic-video-edit",
+    title: "Graphic Design & Video Editing",
+    category: "Graphic & Video",
+    shortDesc:
+      "Thumbnails, social banners, AI video concepts and clean video edits.",
+    sampleWork:
+      "Simple Sample: Eye-catching visual card + short paced edit with clean flow.",
+    deliverables: [
+      "Thumbnails, posters & promotional visuals",
+      "Video cuts, pacing & AI-assisted visuals",
+      "Ready-to-share formats for digital platforms",
+    ],
+  },
+  {
+    id: "ai-branding-sol",
+    title: "AI & Branding Solutions",
+    category: "AI & Branding",
+    shortDesc:
+      "Cohesive brand styling paired with smart AI workflows for everyday speed.",
+    sampleWork:
+      "Simple Sample: Brand look & feel + reusable templates + AI workflow setup.",
+    deliverables: [
+      "Consistent brand visual direction",
+      "Smart AI content & workflow assistance",
+      "Practical digital solutions for growth",
     ],
   },
 ];
 
-const skillGroups = [
-  {
-    category: "Web Development",
-    items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    simpleExample: "Simple Work: Responsive landing pages, cards & interactive UI.",
-  },
+const skillGroups: Array<{
+  category: CategoryName;
+  items: string[];
+  simpleExample: string;
+}> = [
   {
     category: "App Development",
     items: ["Android Studio", "Java & XML", "Firebase", "SQLite"],
-    simpleExample: "Simple Work: Android screens, forms, lists & data storage.",
+    simpleExample:
+      "Simple Work: App screens, profile cards, forms & list views.",
   },
   {
-    category: "Graphic Design & Video",
-    items: ["Brand Visuals", "Product Retouching", "Video Editing", "AI Video"],
-    simpleExample: "Simple Work: Promo banners, thumbnails & short paced video cuts.",
+    category: "Web Development",
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    simpleExample:
+      "Simple Work: Landing pages, responsive grids & interactive modals.",
   },
   {
-    category: "AI & Technology",
-    items: ["AI Tools", "Modern Workflows", "Responsive UI", "Problem Solving"],
-    simpleExample: "Simple Work: Faster creative drafts & smart digital workflows.",
+    category: "Graphic & Video",
+    items: ["Thumbnails", "Product Retouching", "Video Editing", "AI Video"],
+    simpleExample:
+      "Simple Work: Promo banners, visual cards & short video cuts.",
+  },
+  {
+    category: "AI & Branding",
+    items: ["Brand Identity", "AI Workflows", "UI Direction", "Problem Solving"],
+    simpleExample:
+      "Simple Work: Cohesive brand styling & faster AI-assisted drafts.",
   },
 ];
 
-const categories: Array<"All" | PortfolioItem["category"]> = [
+const categories: Array<"All" | CategoryName> = [
   "All",
-  "Web Development",
   "App Development",
+  "Web Development",
   "Graphic & Video",
   "AI & Branding",
 ];
 
 export default function HomePage() {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [selectedCategory, setSelectedCategory] = useState<
-    "All" | PortfolioItem["category"]
-  >("All");
+  const [selectedCategory, setSelectedCategory] = useState<"All" | CategoryName>(
+    "All"
+  );
   const [activePortfolio, setActivePortfolio] = useState<PortfolioItem | null>(
     null
   );
@@ -468,21 +595,17 @@ export default function HomePage() {
               {/* Flying Bangladesh Flag on Pole placed directly under RAKIB Hero title */}
               <div className="flex items-end py-1">
                 <div className="flex items-end">
-                  {/* Flagpole */}
                   <div className="flex flex-col items-center">
                     <span className="h-2.5 w-2.5 rounded-full bg-amber-400 ring-1 ring-amber-600/40" />
                     <span className="h-28 w-1.5 rounded-b-sm bg-gradient-to-b from-slate-400 via-slate-600 to-slate-800 shadow-xs sm:h-32" />
                     <span className="h-2 w-6 rounded-xs bg-slate-700" />
                   </div>
 
-                  {/* Full Flying Flag of Bangladesh */}
                   <div
                     aria-label="Flying Flag of Bangladesh"
                     className="bd-pole-flag relative mb-10 ml-0.5 h-20 w-32 overflow-hidden rounded-r-md border border-emerald-950/20 bg-[#006A4E] shadow-lg sm:mb-12 sm:h-24 sm:w-40"
                   >
-                    {/* Red Disc */}
                     <span className="absolute top-1/2 left-[44%] h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F42A41] shadow-[0_0_12px_rgba(244,42,65,0.4)] sm:h-12 sm:w-12" />
-                    {/* Shading & Wind Wave */}
                     <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-white/15" />
                     <span className="bd-pole-flag-shine pointer-events-none absolute inset-y-0 w-10 bg-white/30 blur-[1px]" />
                   </div>
@@ -516,7 +639,7 @@ export default function HomePage() {
                 </a>
               </div>
 
-              <div className="grid grid-cols-1 gap-2.5 pt-1 text-left xs:grid-cols-3 sm:max-w-md sm:grid-cols-3 sm:gap-3">
+              <div className="grid grid-cols-1 gap-2.5 pt-1 text-left sm:max-w-md sm:grid-cols-3 sm:gap-3">
                 <div className="group rounded-xl border border-slate-200/90 bg-white/90 px-3 py-2.5 shadow-2xs transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md">
                   <p className="text-xs font-bold text-slate-900 transition group-hover:text-blue-700 sm:text-sm">
                     Web &amp; App
@@ -563,7 +686,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Portfolio Section with Category Filter & Clickable Details */}
+        {/* Portfolio Section with Category Icons, Visual Previews & Clickable Details */}
         <section
           id="portfolio"
           className="mx-auto max-w-6xl border-b border-slate-200 px-4 py-12 sm:px-6 sm:py-16"
@@ -574,17 +697,17 @@ export default function HomePage() {
                 Portfolio
               </p>
               <h2 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
-                Projects by Category
+                Category Looks &amp; Work Samples
               </h2>
             </div>
             <p className="max-w-md text-sm text-slate-600">
-              Click any project card to view full details, highlights and a
-              simple work sample.
+              Each category has its own icon, style and preview—click any card
+              for full details and screens.
             </p>
           </div>
 
-          {/* Category Filter Buttons */}
-          <div className="mb-8 flex flex-wrap gap-2">
+          {/* Category Filter Tabs with Icons */}
+          <div className="mb-8 flex flex-wrap gap-2.5">
             {categories.map((category) => {
               const active = selectedCategory === category;
               return (
@@ -592,63 +715,109 @@ export default function HomePage() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-full px-3.5 py-2 text-xs font-semibold transition duration-200 sm:px-4 ${
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition duration-200 ${
                     active
                       ? "bg-blue-700 text-white shadow-sm"
                       : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
                   }`}
                 >
-                  {category}
+                  {category !== "All" && (
+                    <CategoryIcon category={category} className="h-3.5 w-3.5" />
+                  )}
+                  <span>{category}</span>
                 </button>
               );
             })}
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {filteredPortfolio.map((project) => (
-              <article
-                key={project.id}
-                onClick={() => setActivePortfolio(project)}
-                className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 ease-out hover:-translate-y-2 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-900/5 sm:p-6"
-              >
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-blue-600 to-indigo-500 transition-transform duration-300 group-hover:scale-x-100" />
+            {filteredPortfolio.map((project) => {
+              const theme = categoryTheme[project.category];
+              return (
+                <article
+                  key={project.id}
+                  onClick={() => setActivePortfolio(project)}
+                  className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 ease-out hover:-translate-y-2 hover:shadow-xl sm:p-6 ${theme.cardBorder}`}
+                >
+                  <div
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r transition-transform duration-300 group-hover:scale-x-100 ${theme.topBar}`}
+                  />
 
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="rounded-md bg-slate-100 px-2.5 py-1 font-medium text-slate-700 transition duration-300 group-hover:bg-blue-50 group-hover:text-blue-700">
-                      {project.category}
-                    </span>
-                    <span className="font-medium text-blue-700">
-                      {project.status}
-                    </span>
+                  <div className="space-y-3.5">
+                    {/* Category Icon Badge + Status */}
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-semibold ${theme.badgeBg}`}
+                      >
+                        <CategoryIcon
+                          category={project.category}
+                          className="h-3.5 w-3.5"
+                        />
+                        <span>{project.category}</span>
+                      </span>
+                      <span className={`font-semibold ${theme.accentText}`}>
+                        {project.status}
+                      </span>
+                    </div>
+
+                    {/* Visual Preview Frame using /Profile.png */}
+                    <div
+                      className={`rounded-xl bg-gradient-to-br p-3 text-white ${theme.previewBg}`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/20 bg-slate-800">
+                          <img
+                            src="/Profile.png"
+                            alt={project.title}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-bold text-white">
+                            {project.previewLabel}
+                          </p>
+                          <p className="truncate text-[11px] text-slate-300">
+                            {project.previewSub}
+                          </p>
+                          {project.previewScreens && (
+                            <p className="mt-1 text-[10px] font-medium text-emerald-300">
+                              {project.previewScreens.length} App Screens
+                              Included
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    <h3 className="text-lg font-bold text-slate-900 transition duration-300 group-hover:text-blue-700">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-sm leading-relaxed text-slate-600">
+                      {project.summary}
+                    </p>
+
+                    <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700">
+                      {project.simpleSample}
+                    </p>
                   </div>
 
-                  <h3 className="text-lg font-bold text-slate-900 transition duration-300 group-hover:text-blue-700">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-slate-600">
-                    {project.summary}
-                  </p>
-
-                  <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700">
-                    {project.simpleSample}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
-                  <span>{project.type}</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-blue-700 transition duration-300 group-hover:translate-x-1">
-                    <span>View Details</span>
-                    <span>→</span>
-                  </span>
-                </div>
-              </article>
-            ))}
+                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+                    <span>{project.type}</span>
+                    <span
+                      className={`inline-flex items-center gap-1 font-semibold transition duration-300 group-hover:translate-x-1 ${theme.accentText}`}
+                    >
+                      <span>See Details</span>
+                      <span>→</span>
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
-        {/* Interactive Services Section */}
+        {/* Interactive Services Section with Category Icons & Samples */}
         <section
           id="services"
           className="border-b border-slate-200 bg-slate-50/70 px-4 py-12 sm:px-6 sm:py-16"
@@ -659,40 +828,46 @@ export default function HomePage() {
                 Services
               </p>
               <h2 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
-                Click Any Service to Explore Details &amp; Samples
+                Click Any Service to See Details &amp; Work Sample
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Select any service category below to see what you get and a
-                simple work example.
+                Every service category has its own icon and simple work sample.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {servicesList.map((service, index) => {
                 const isSelected = activeService.id === service.id;
+                const theme = categoryTheme[service.category];
                 return (
                   <button
                     key={service.id}
                     type="button"
                     onClick={() => setActiveService(service)}
-                    className={`group rounded-xl border p-4 text-left transition duration-300 ease-out hover:-translate-y-1 sm:p-5 ${
+                    className={`group rounded-xl border p-5 text-left transition duration-300 ease-out hover:-translate-y-1 ${
                       isSelected
                         ? "border-blue-600 bg-blue-50/70 shadow-md ring-1 ring-blue-600/20"
                         : "border-slate-200 bg-white shadow-sm hover:border-blue-300 hover:shadow-md"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-semibold text-blue-700">
-                        0{index + 1}
-                      </p>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[11px] font-semibold ${theme.badgeBg}`}
+                      >
+                        <CategoryIcon
+                          category={service.category}
+                          className="h-3.5 w-3.5"
+                        />
+                        <span>0{index + 1}</span>
+                      </span>
                       <span className="text-xs font-medium text-slate-400 group-hover:text-blue-700">
                         {isSelected ? "Viewing" : "Click →"}
                       </span>
                     </div>
-                    <h3 className="mt-2 text-base font-bold text-slate-900 transition group-hover:text-blue-700">
+                    <h3 className="mt-3 text-base font-bold text-slate-900 transition group-hover:text-blue-700">
                       {service.title}
                     </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                       {service.shortDesc}
                     </p>
                   </button>
@@ -703,17 +878,30 @@ export default function HomePage() {
             {/* Active Service Detail Panel */}
             <div className="mt-8 rounded-2xl border border-blue-200 bg-white p-5 shadow-sm sm:p-8">
               <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-5 sm:flex-row sm:items-center">
-                <div>
-                  <span className="text-xs font-semibold tracking-wider text-blue-700 uppercase">
-                    Selected Service Details
-                  </span>
-                  <h3 className="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">
-                    {activeService.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-slate-600">
-                    {activeService.shortDesc}
-                  </p>
+                <div className="flex items-start gap-3">
+                  <div
+                    className={`mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
+                      categoryTheme[activeService.category].badgeBg
+                    }`}
+                  >
+                    <CategoryIcon
+                      category={activeService.category}
+                      className="h-5 w-5"
+                    />
+                  </div>
+                  <div>
+                    <span className="text-xs font-semibold tracking-wider text-blue-700 uppercase">
+                      {activeService.category}
+                    </span>
+                    <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">
+                      {activeService.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-600">
+                      {activeService.shortDesc}
+                    </p>
+                  </div>
                 </div>
+
                 <a
                   href="/hire-me"
                   className="inline-flex w-full items-center justify-center rounded-lg bg-blue-700 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-800 sm:w-auto"
@@ -750,7 +938,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Skills Overview Section with Simple Work Examples */}
+        {/* Skills Overview Section with Icons & Simple Work Examples */}
         <section
           id="skills"
           className="mx-auto max-w-6xl border-b border-slate-200 px-4 py-12 sm:px-6 sm:py-16"
@@ -760,41 +948,56 @@ export default function HomePage() {
               Skills
             </p>
             <h2 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
-              Core Capabilities, Tools &amp; Simple Work
+              Category Skills &amp; Simple Work
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Practical skills paired with simple everyday work examples.
+              Each skill group includes its category icon, core tools and a
+              simple practical example.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {skillGroups.map((group) => (
-              <div
-                key={group.category}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 ease-out hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-lg sm:p-6"
-              >
-                <div>
-                  <h3 className="text-base font-bold text-slate-900 transition group-hover:text-blue-700">
-                    {group.category}
-                  </h3>
-                  <ul className="mt-4 space-y-2 text-sm text-slate-600">
-                    {group.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2 transition duration-200 group-hover:translate-x-0.5"
+            {skillGroups.map((group) => {
+              const theme = categoryTheme[group.category];
+              return (
+                <div
+                  key={group.category}
+                  className={`group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lg sm:p-6 ${theme.cardBorder}`}
+                >
+                  <div>
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${theme.badgeBg}`}
                       >
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700 transition duration-300 group-hover:scale-125" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                        <CategoryIcon
+                          category={group.category}
+                          className="h-4 w-4"
+                        />
+                      </span>
+                      <h3 className="text-base font-bold text-slate-900 transition group-hover:text-blue-700">
+                        {group.category}
+                      </h3>
+                    </div>
 
-                <p className="mt-5 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
-                  {group.simpleExample}
-                </p>
-              </div>
-            ))}
+                    <ul className="mt-4 space-y-2 text-sm text-slate-600">
+                      {group.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-2 transition duration-200 group-hover:translate-x-0.5"
+                        >
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700 transition duration-300 group-hover:scale-125" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <p className="mt-5 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+                    {group.simpleExample}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </section>
 
@@ -825,17 +1028,17 @@ export default function HomePage() {
                   </p>
                   <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-sm text-slate-700">
                     <span className="font-semibold text-slate-900">
-                      Web &amp; Storefront Builds:
-                    </span>{" "}
-                    Designing and developing responsive pages, brand showcases
-                    and structured layouts.
-                  </div>
-                  <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-sm text-slate-700">
-                    <span className="font-semibold text-slate-900">
                       Android App Development:
                     </span>{" "}
                     Building native Android screens, utility tools and interactive
                     mobile experiences.
+                  </div>
+                  <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-sm text-slate-700">
+                    <span className="font-semibold text-slate-900">
+                      Web &amp; Storefront Builds:
+                    </span>{" "}
+                    Designing and developing responsive pages, brand showcases
+                    and structured layouts.
                   </div>
                   <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-sm text-slate-700">
                     <span className="font-semibold text-slate-900">
@@ -974,7 +1177,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Portfolio Detail Modal */}
+      {/* Portfolio Detail Modal with App Screenshots/Screen Previews */}
       {activePortfolio && (
         <div
           onClick={() => setActivePortfolio(null)}
@@ -982,13 +1185,21 @@ export default function HomePage() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-7"
+            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-7"
           >
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-md bg-blue-50 px-2.5 py-1 font-semibold text-blue-700">
-                    {activePortfolio.category}
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-semibold ${
+                      categoryTheme[activePortfolio.category].badgeBg
+                    }`}
+                  >
+                    <CategoryIcon
+                      category={activePortfolio.category}
+                      className="h-3.5 w-3.5"
+                    />
+                    <span>{activePortfolio.category}</span>
                   </span>
                   <span className="font-medium text-slate-500">
                     {activePortfolio.type} • {activePortfolio.status}
@@ -1009,6 +1220,51 @@ export default function HomePage() {
             </div>
 
             <div className="mt-4 space-y-4">
+              {/* Visual Preview with Profile Image */}
+              <div className="flex items-center gap-4 rounded-xl bg-slate-900 p-3.5 text-white">
+                <img
+                  src="/Profile.png"
+                  alt={activePortfolio.title}
+                  className="h-16 w-16 shrink-0 rounded-xl border border-white/20 object-cover"
+                />
+                <div>
+                  <p className="text-sm font-bold">
+                    {activePortfolio.previewLabel}
+                  </p>
+                  <p className="text-xs text-slate-300">
+                    {activePortfolio.previewSub}
+                  </p>
+                </div>
+              </div>
+
+              {/* Multiple Screen Cards (especially for App Development) */}
+              {activePortfolio.previewScreens && (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {activePortfolio.previewScreens.map((scr) => (
+                    <div
+                      key={scr.screenTitle}
+                      className="rounded-xl border border-slate-200 bg-slate-50 p-3"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <img
+                          src="/Profile.png"
+                          alt={scr.screenTitle}
+                          className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 object-cover"
+                        />
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-bold text-slate-900">
+                            {scr.screenTitle}
+                          </p>
+                          <p className="mt-0.5 text-[11px] leading-snug text-slate-600">
+                            {scr.screenNote}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               <p className="text-sm leading-relaxed text-slate-600">
                 {activePortfolio.summary}
               </p>
