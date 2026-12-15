@@ -162,12 +162,12 @@ export default function HomePage() {
             </div>
 
             <div className="md:col-span-6">
-              <div className="animate-float-slow mx-auto w-full max-w-lg rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-lg ring-1 ring-slate-900/5 transition duration-300 hover:shadow-xl">
-                <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-slate-950">
+              <div className="animate-float-slow mx-auto w-full max-w-lg rounded-2xl border border-slate-200/90 bg-white p-3 shadow-lg ring-1 ring-slate-900/5 transition duration-300 hover:shadow-xl">
+                <div className="group relative w-full overflow-hidden rounded-xl">
                   <img
                     src="/Profile.png"
                     alt="Rakib — Ideas. Creativity. Technology."
-                    className="h-full w-full object-contain object-center transition duration-500 group-hover:scale-[1.03]"
+                    className="block h-auto w-full object-cover transition duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
 
